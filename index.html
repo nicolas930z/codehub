@@ -1,7 +1,17 @@
 <!DOCTYPE html>
 <html lang="de">
-<script src="https://jsdelivr.net"></script>
   <head>
+    <script>
+  const s = document.createElement('script');
+  s.src = 'https://cdn.' + 'jsdelivr.net' + '/npm/@supabase/supabase-js@2';
+  s.onload = () => {
+    window.sb = window.supabase.createClient(
+      'https://moatkawkvozelrolezgv.' + 'supabase.co',
+      'sb_publishable_UDpWEGbqAXdbt_dDy9u2gg_qBgO8YjH'
+    );
+  };
+  document.head.appendChild(s);
+</script>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>CodeHub – Code teilen, entdecken & live ausführen</title>
