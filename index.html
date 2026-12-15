@@ -2,2296 +2,2290 @@
 <html lang="de">
   <head>
     <script>
-  const s = document.createElement('script');
-  s.src = 'https://cdn.' + 'jsdelivr.net' + '/npm/@supabase/supabase-js@2';
-  s.onload = () => {
-    window.sb = window.supabase.createClient(
-      'https://moatkawkvozelrolezgv.' + 'supabase.co',
-      'sb_publishable_UDpWEGbqAXdbt_dDy9u2gg_qBgO8YjH'
-    );
-  };
-  document.head.appendChild(s);
-</script>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>CodeHub – Code teilen, entdecken & live ausführen</title>
-  <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet" />
-  <style>
-    :root {
-      --bg-base: #090b10;
-      --bg-surface: #11151f;
-      --bg-elevated: #171c2b;
-      --bg-hover: #1e2538;
-      --border: #252d42;
-      --border-focus: #3b82f6;
-      --text-primary: #f1f5f9;
-      --text-secondary: #94a3b8;
-      --text-muted: #64748b;
-      --accent: #3b82f6;
-      --accent-hover: #2563eb;
-      --accent-glow: rgba(59, 130, 246, 0.28);
-      --cyan: #06b6d4;
-      --emerald: #10b981;
-      --amber: #f59e0b;
-      --rose: #f43f5e;
-      --radius-sm: 8px;
-      --radius-md: 12px;
-      --radius-lg: 16px;
-      --font-sans: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
-      --font-mono: 'JetBrains Mono', monospace;
-    }
-
-    * {
-      box-sizing: border-box;
-      margin: 0;
-      padding: 0;
-    }
-
-    body {
-      background-color: var(--bg-base);
-      color: var(--text-primary);
-      font-family: var(--font-sans);
-      line-height: 1.5;
-      min-height: 100vh;
-      display: flex;
-      flex-direction: column;
-      overflow-x: hidden;
-    }
-
-    body::before {
-      content: '';
-      position: fixed;
-      inset: 0;
-      background-image:
-        radial-gradient(circle at 15% 15%, rgba(59, 130, 246, 0.08), transparent 35%),
-        radial-gradient(circle at 85% 80%, rgba(6, 182, 212, 0.07), transparent 35%),
-        linear-gradient(to right, rgba(255, 255, 255, 0.02) 1px, transparent 1px),
-        linear-gradient(to bottom, rgba(255, 255, 255, 0.02) 1px, transparent 1px);
-      background-size: 100% 100%, 100% 100%, 36px 36px, 36px 36px;
-      pointer-events: none;
-      z-index: -1;
-    }
-
-    header {
-      position: sticky;
-      top: 0;
-      z-index: 40;
-      background: rgba(9, 11, 16, 0.85);
-      backdrop-filter: blur(12px);
-      border-bottom: 1px solid var(--border);
-    }
-
-    .nav-container {
-      max-width: 1280px;
-      margin: 0 auto;
-      padding: 0.75rem 1.25rem;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 1rem;
-      flex-wrap: wrap;
-    }
-
-    .brand {
-      display: flex;
-      align-items: center;
-      gap: 0.65rem;
-      font-weight: 700;
-      font-size: 1.2rem;
-      letter-spacing: -0.02em;
-      color: var(--text-primary);
-      cursor: pointer;
-      user-select: none;
-    }
-
-    .brand-icon {
-      width: 34px;
-      height: 34px;
-      border-radius: 9px;
-      background: linear-gradient(135deg, var(--accent), var(--cyan));
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      box-shadow: 0 0 18px var(--accent-glow);
-      color: #fff;
-    }
-
-    .nav-links {
-      display: flex;
-      align-items: center;
-      gap: 0.35rem;
-      flex-wrap: wrap;
-    }
-
-    .nav-btn {
-      background: transparent;
-      border: 1px solid transparent;
-      color: var(--text-secondary);
-      padding: 0.5rem 0.85rem;
-      border-radius: var(--radius-sm);
-      font-size: 0.9rem;
-      font-weight: 500;
-      cursor: pointer;
-      display: inline-flex;
-      align-items: center;
-      gap: 0.45rem;
-      transition: all 0.15s ease;
-    }
-
-    .nav-btn:hover {
-      color: var(--text-primary);
-      background: var(--bg-elevated);
-    }
-
-    .nav-btn.active {
-      color: var(--text-primary);
-      background: var(--bg-elevated);
-      border-color: var(--border);
-      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.06);
-    }
-
-    .nav-actions {
-      display: flex;
-      align-items: center;
-      gap: 0.65rem;
-    }
-
-    .btn {
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      gap: 0.45rem;
-      padding: 0.55rem 1rem;
-      border-radius: var(--radius-sm);
-      font-family: var(--font-sans);
-      font-size: 0.88rem;
-      font-weight: 600;
-      cursor: pointer;
-      border: 1px solid var(--border);
-      background: var(--bg-elevated);
-      color: var(--text-primary);
-      transition: all 0.15s ease;
-      white-space: nowrap;
-    }
-
-    .btn:hover {
-      background: var(--bg-hover);
-      border-color: #36415c;
-    }
-
-    .btn-primary {
-      background: linear-gradient(135deg, var(--accent), #2563eb);
-      border-color: rgba(96, 165, 250, 0.4);
-      color: #fff;
-      box-shadow: 0 0 16px var(--accent-glow);
-    }
-
-    .btn-primary:hover {
-      background: linear-gradient(135deg, #2563eb, #1d4ed8);
-      transform: translateY(-1px);
-    }
-
-    .btn-success {
-      background: rgba(16, 185, 129, 0.16);
-      border-color: rgba(16, 185, 129, 0.45);
-      color: #6ee7b7;
-    }
-
-    .btn-success:hover {
-      background: rgba(16, 185, 129, 0.26);
-    }
-
-    .btn-danger {
-      background: rgba(244, 63, 94, 0.12);
-      border-color: rgba(244, 63, 94, 0.35);
-      color: #fda4af;
-    }
-
-    .btn-danger:hover {
-      background: rgba(244, 63, 94, 0.22);
-    }
-
-    .btn-sm {
-      padding: 0.38rem 0.7rem;
-      font-size: 0.8rem;
-    }
-
-    .user-pill {
-      display: inline-flex;
-      align-items: center;
-      gap: 0.5rem;
-      padding: 0.35rem 0.75rem;
-      background: var(--bg-surface);
-      border: 1px solid var(--border);
-      border-radius: 999px;
-      font-size: 0.85rem;
-      color: var(--text-primary);
-    }
-
-    .avatar {
-      width: 24px;
-      height: 24px;
-      border-radius: 50%;
-      background: linear-gradient(135deg, var(--cyan), var(--accent));
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      font-size: 0.75rem;
-      font-weight: 700;
-      color: #fff;
-    }
-
-    main {
-      flex: 1;
-      max-width: 1280px;
-      width: 100%;
-      margin: 0 auto;
-      padding: 1.5rem 1.25rem 3rem;
-    }
-
-    .view {
-      display: none;
-      animation: fadeIn 0.2s ease;
-    }
-
-    .view.active {
-      display: block;
-    }
-
-    @keyframes fadeIn {
-      from { opacity: 0; transform: translateY(4px); }
-      to { opacity: 1; transform: translateY(0); }
-    }
-
-    /* Info Banner for Storage Architecture */
-    .arch-banner {
-      background: rgba(59, 130, 246, 0.1);
-      border: 1px solid rgba(59, 130, 246, 0.35);
-      border-radius: var(--radius-md);
-      padding: 0.85rem 1.1rem;
-      margin-bottom: 1.25rem;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 1rem;
-      flex-wrap: wrap;
-      font-size: 0.86rem;
-      color: #cbd5e1;
-    }
-
-    .explore-header {
-      display: flex;
-      flex-direction: column;
-      gap: 1.25rem;
-      margin-bottom: 1.75rem;
-      padding: 1.5rem;
-      background: linear-gradient(145deg, rgba(23, 28, 43, 0.9), rgba(17, 21, 31, 0.95));
-      border: 1px solid var(--border);
-      border-radius: var(--radius-lg);
-      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.35);
-    }
-
-    .explore-top {
-      display: flex;
-      justify-content: space-between;
-      align-items: flex-start;
-      gap: 1rem;
-      flex-wrap: wrap;
-    }
-
-    .explore-title h1 {
-      font-size: 1.65rem;
-      font-weight: 700;
-      letter-spacing: -0.02em;
-      margin-bottom: 0.3rem;
-    }
-
-    .explore-title p {
-      color: var(--text-secondary);
-      font-size: 0.95rem;
-    }
-
-    .filter-bar {
-      display: flex;
-      gap: 0.75rem;
-      flex-wrap: wrap;
-      align-items: center;
-    }
-
-    .search-box {
-      position: relative;
-      flex: 1;
-      min-width: 240px;
-    }
-
-    .search-box svg {
-      position: absolute;
-      left: 0.85rem;
-      top: 50%;
-      transform: translateY(-50%);
-      color: var(--text-muted);
-      pointer-events: none;
-    }
-
-    input[type="text"],
-    input[type="password"],
-    select,
-    textarea {
-      width: 100%;
-      background: var(--bg-base);
-      border: 1px solid var(--border);
-      color: var(--text-primary);
-      border-radius: var(--radius-sm);
-      padding: 0.6rem 0.85rem;
-      font-family: var(--font-sans);
-      font-size: 0.9rem;
-      transition: border-color 0.15s ease, box-shadow 0.15s ease;
-    }
-
-    .search-box input {
-      padding-left: 2.45rem;
-    }
-
-    input:focus,
-    select:focus,
-    textarea:focus {
-      outline: none;
-      border-color: var(--border-focus);
-      box-shadow: 0 0 0 3px rgba(59, 130, 246, 0.15);
-    }
-
-    .select-wrapper {
-      min-width: 185px;
-    }
-
-    .projects-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fill, minmax(310px, 1fr));
-      gap: 1.25rem;
-    }
-
-    .project-card {
-      background: var(--bg-surface);
-      border: 1px solid var(--border);
-      border-radius: var(--radius-md);
-      overflow: hidden;
-      display: flex;
-      flex-direction: column;
-      transition: transform 0.18s ease, border-color 0.18s ease, box-shadow 0.18s ease;
-    }
-
-    .project-card:hover {
-      transform: translateY(-3px);
-      border-color: #3b496b;
-      box-shadow: 0 12px 28px rgba(0, 0, 0, 0.45), 0 0 0 1px rgba(59, 130, 246, 0.15);
-    }
-
-    .card-preview {
-      position: relative;
-      height: 175px;
-      background: #06080c;
-      border-bottom: 1px solid var(--border);
-      overflow: hidden;
-      cursor: pointer;
-    }
-
-    .card-preview iframe {
-      width: 200%;
-      height: 200%;
-      border: none;
-      transform: scale(0.5);
-      transform-origin: 0 0;
-      pointer-events: none;
-      background: #fff;
-    }
-
-    .card-preview-overlay {
-      position: absolute;
-      inset: 0;
-      background: linear-gradient(to top, rgba(9, 11, 16, 0.85) 0%, rgba(9, 11, 16, 0.15) 55%, transparent 100%);
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      opacity: 0;
-      transition: opacity 0.18s ease;
-    }
-
-    .project-card:hover .card-preview-overlay {
-      opacity: 1;
-    }
-
-    .play-badge {
-      background: rgba(59, 130, 246, 0.92);
-      color: #fff;
-      padding: 0.45rem 0.95rem;
-      border-radius: 999px;
-      font-size: 0.82rem;
-      font-weight: 600;
-      display: inline-flex;
-      align-items: center;
-      gap: 0.4rem;
-      box-shadow: 0 4px 16px rgba(0, 0, 0, 0.5);
-    }
-
-    .visibility-badge {
-      position: absolute;
-      top: 0.65rem;
-      right: 0.65rem;
-      font-size: 0.72rem;
-      font-weight: 600;
-      padding: 0.22rem 0.55rem;
-      border-radius: 6px;
-      backdrop-filter: blur(8px);
-      display: inline-flex;
-      align-items: center;
-      gap: 0.3rem;
-      z-index: 2;
-    }
-
-    .vis-public {
-      background: rgba(16, 185, 129, 0.18);
-      border: 1px solid rgba(16, 185, 129, 0.4);
-      color: #6ee7b7;
-    }
-
-    .vis-restricted {
-      background: rgba(245, 158, 11, 0.18);
-      border: 1px solid rgba(245, 158, 11, 0.4);
-      color: #fcd34d;
-    }
-
-    .vis-private {
-      background: rgba(244, 63, 94, 0.18);
-      border: 1px solid rgba(244, 63, 94, 0.4);
-      color: #fda4af;
-    }
-
-    .card-body {
-      padding: 1rem 1.1rem;
-      flex: 1;
-      display: flex;
-      flex-direction: column;
-      gap: 0.5rem;
-    }
-
-    .card-title-row {
-      display: flex;
-      justify-content: space-between;
-      align-items: flex-start;
-      gap: 0.5rem;
-    }
-
-    .card-title {
-      font-size: 1.05rem;
-      font-weight: 600;
-      color: var(--text-primary);
-      cursor: pointer;
-    }
-
-    .card-title:hover {
-      color: var(--accent);
-    }
-
-    .card-desc {
-      font-size: 0.85rem;
-      color: var(--text-secondary);
-      display: -webkit-box;
-      -webkit-line-clamp: 2;
-      -webkit-box-orient: vertical;
-      overflow: hidden;
-      flex: 1;
-    }
-
-    .card-tags {
-      display: flex;
-      gap: 0.35rem;
-      flex-wrap: wrap;
-      margin-top: 0.2rem;
-    }
-
-    .tag {
-      font-family: var(--font-mono);
-      font-size: 0.72rem;
-      padding: 0.15rem 0.5rem;
-      border-radius: 5px;
-      background: var(--bg-elevated);
-      color: var(--cyan);
-      border: 1px solid rgba(6, 182, 212, 0.2);
-    }
-
-    .card-footer {
-      padding: 0.75rem 1.1rem;
-      border-top: 1px solid var(--border);
-      background: rgba(11, 14, 21, 0.5);
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 0.5rem;
-    }
-
-    .author-info {
-      display: flex;
-      align-items: center;
-      gap: 0.45rem;
-      font-size: 0.8rem;
-      color: var(--text-secondary);
-    }
-
-    .like-btn {
-      display: inline-flex;
-      align-items: center;
-      gap: 0.38rem;
-      padding: 0.35rem 0.65rem;
-      border-radius: 999px;
-      border: 1px solid var(--border);
-      background: var(--bg-elevated);
-      color: var(--text-secondary);
-      font-size: 0.82rem;
-      font-weight: 600;
-      cursor: pointer;
-      transition: all 0.15s ease;
-    }
-
-    .like-btn:hover {
-      border-color: rgba(244, 63, 94, 0.45);
-      color: #fda4af;
-    }
-
-    .like-btn.liked {
-      background: rgba(244, 63, 94, 0.16);
-      border-color: rgba(244, 63, 94, 0.5);
-      color: #fb7185;
-    }
-
-    .detail-topbar {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      flex-wrap: wrap;
-      gap: 1rem;
-      margin-bottom: 1.25rem;
-    }
-
-    .detail-meta {
-      display: flex;
-      flex-direction: column;
-      gap: 0.25rem;
-    }
-
-    .detail-meta h1 {
-      font-size: 1.5rem;
-      display: flex;
-      align-items: center;
-      gap: 0.65rem;
-      flex-wrap: wrap;
-    }
-
-    .sandbox-container {
-      background: var(--bg-surface);
-      border: 1px solid var(--border);
-      border-radius: var(--radius-lg);
-      overflow: hidden;
-      box-shadow: 0 14px 36px rgba(0, 0, 0, 0.45);
-      margin-bottom: 1.5rem;
-    }
-
-    .sandbox-toolbar {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      padding: 0.6rem 1rem;
-      background: var(--bg-elevated);
-      border-bottom: 1px solid var(--border);
-      gap: 0.75rem;
-      flex-wrap: wrap;
-    }
-
-    .window-dots {
-      display: flex;
-      align-items: center;
-      gap: 0.4rem;
-    }
-
-    .dot {
-      width: 11px;
-      height: 11px;
-      border-radius: 50%;
-    }
-
-    .dot-r { background: #ef4444; }
-    .dot-y { background: #f59e0b; }
-    .dot-g { background: #10b981; }
-
-    .sandbox-badge {
-      font-family: var(--font-mono);
-      font-size: 0.76rem;
-      color: var(--emerald);
-      background: rgba(16, 185, 129, 0.12);
-      border: 1px solid rgba(16, 185, 129, 0.3);
-      padding: 0.2rem 0.6rem;
-      border-radius: 6px;
-      display: inline-flex;
-      align-items: center;
-      gap: 0.35rem;
-    }
-
-    .sandbox-frame-wrap {
-      width: 100%;
-      height: 500px;
-      background: #ffffff;
-      position: relative;
-    }
-
-    .sandbox-frame-wrap iframe {
-      width: 100%;
-      height: 100%;
-      border: none;
-      display: block;
-    }
-
-    .code-inspector {
-      background: var(--bg-surface);
-      border: 1px solid var(--border);
-      border-radius: var(--radius-md);
-      overflow: hidden;
-    }
-
-    .code-tabs {
-      display: flex;
-      background: var(--bg-elevated);
-      border-bottom: 1px solid var(--border);
-      padding: 0 0.75rem;
-      gap: 0.25rem;
-      overflow-x: auto;
-    }
-
-    .code-tab {
-      padding: 0.65rem 1rem;
-      font-family: var(--font-mono);
-      font-size: 0.82rem;
-      color: var(--text-secondary);
-      background: transparent;
-      border: none;
-      border-bottom: 2px solid transparent;
-      cursor: pointer;
-    }
-
-    .code-tab.active {
-      color: var(--cyan);
-      border-bottom-color: var(--cyan);
-      font-weight: 600;
-    }
-
-    .code-readonly {
-      padding: 1rem;
-      font-family: var(--font-mono);
-      font-size: 0.84rem;
-      color: #e2e8f0;
-      background: #0b0e14;
-      overflow-x: auto;
-      max-height: 360px;
-      white-space: pre;
-      line-height: 1.55;
-    }
-
-    /* Editor / Create View */
-    .editor-layout {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 1.25rem;
-    }
-
-    @media (max-width: 960px) {
+      const s = document.createElement('script');
+      s.src = 'https://cdn.' + 'jsdelivr.net' + '/npm/@supabase/supabase-js@2';
+      s.onload = () => {
+        window.sb = window.supabase.createClient(
+          'https://moatkawkvozelrolezgv.' + 'supabase.co',
+          'sb_publishable_UDpWEGbqAXdbt_dDy9u2gg_qBgO8YjH'
+        );
+        if (typeof window.initSupabaseSync === 'function') {
+          window.initSupabaseSync();
+        }
+      };
+      document.head.appendChild(s);
+    </script>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>CodeHub – Code teilen, entdecken &amp; live ausführen</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet" />
+    <style>
+      :root {
+        --bg-base: #090b10;
+        --bg-surface: #11151f;
+        --bg-elevated: #171c2b;
+        --bg-hover: #1e2538;
+        --border: #252d42;
+        --border-focus: #3b82f6;
+        --text-primary: #f1f5f9;
+        --text-secondary: #94a3b8;
+        --text-muted: #64748b;
+        --accent: #3b82f6;
+        --accent-hover: #2563eb;
+        --accent-glow: rgba(59, 130, 246, 0.28);
+        --cyan: #06b6d4;
+        --emerald: #10b981;
+        --amber: #f59e0b;
+        --rose: #f43f5e;
+        --radius-sm: 8px;
+        --radius-md: 12px;
+        --radius-lg: 16px;
+        --font-sans: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+        --font-mono: 'JetBrains Mono', monospace;
+      }
+
+      * {
+        box-sizing: border-box;
+        margin: 0;
+        padding: 0;
+      }
+
+      body {
+        background-color: var(--bg-base);
+        color: var(--text-primary);
+        font-family: var(--font-sans);
+        line-height: 1.5;
+        min-height: 100vh;
+        display: flex;
+        flex-direction: column;
+        overflow-x: hidden;
+      }
+
+      body::before {
+        content: '';
+        position: fixed;
+        inset: 0;
+        background-image:
+          radial-gradient(circle at 15% 15%, rgba(59, 130, 246, 0.08), transparent 35%),
+          radial-gradient(circle at 85% 80%, rgba(6, 182, 212, 0.07), transparent 35%),
+          linear-gradient(to right, rgba(255, 255, 255, 0.02) 1px, transparent 1px),
+          linear-gradient(to bottom, rgba(255, 255, 255, 0.02) 1px, transparent 1px);
+        background-size: 100% 100%, 100% 100%, 36px 36px, 36px 36px;
+        pointer-events: none;
+        z-index: -1;
+      }
+
+      header {
+        position: sticky;
+        top: 0;
+        z-index: 40;
+        background: rgba(9, 11, 16, 0.85);
+        backdrop-filter: blur(12px);
+        border-bottom: 1px solid var(--border);
+      }
+
+      .nav-container {
+        max-width: 1280px;
+        margin: 0 auto;
+        padding: 0.75rem 1.25rem;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 1rem;
+        flex-wrap: wrap;
+      }
+
+      .brand {
+        display: flex;
+        align-items: center;
+        gap: 0.65rem;
+        font-weight: 700;
+        font-size: 1.2rem;
+        letter-spacing: -0.02em;
+        color: var(--text-primary);
+        cursor: pointer;
+        user-select: none;
+      }
+
+      .brand-icon {
+        width: 34px;
+        height: 34px;
+        border-radius: 9px;
+        background: linear-gradient(135deg, var(--accent), var(--cyan));
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        box-shadow: 0 0 18px var(--accent-glow);
+        color: #fff;
+      }
+
+      .nav-links {
+        display: flex;
+        align-items: center;
+        gap: 0.35rem;
+        flex-wrap: wrap;
+      }
+
+      .nav-btn {
+        background: transparent;
+        border: 1px solid transparent;
+        color: var(--text-secondary);
+        padding: 0.5rem 0.85rem;
+        border-radius: var(--radius-sm);
+        font-size: 0.9rem;
+        font-weight: 500;
+        cursor: pointer;
+        display: inline-flex;
+        align-items: center;
+        gap: 0.45rem;
+        transition: all 0.15s ease;
+      }
+
+      .nav-btn:hover {
+        color: var(--text-primary);
+        background: var(--bg-elevated);
+      }
+
+      .nav-btn.active {
+        color: var(--text-primary);
+        background: var(--bg-elevated);
+        border-color: var(--border);
+        box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.06);
+      }
+
+      .nav-actions {
+        display: flex;
+        align-items: center;
+        gap: 0.65rem;
+      }
+
+      .btn {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        gap: 0.45rem;
+        padding: 0.55rem 1rem;
+        border-radius: var(--radius-sm);
+        font-family: var(--font-sans);
+        font-size: 0.88rem;
+        font-weight: 600;
+        cursor: pointer;
+        border: 1px solid var(--border);
+        background: var(--bg-elevated);
+        color: var(--text-primary);
+        transition: all 0.15s ease;
+        white-space: nowrap;
+      }
+
+      .btn:hover {
+        background: var(--bg-hover);
+        border-color: #36415c;
+      }
+
+      .btn-primary {
+        background: linear-gradient(135deg, var(--accent), #2563eb);
+        border-color: rgba(96, 165, 250, 0.4);
+        color: #fff;
+        box-shadow: 0 0 16px var(--accent-glow);
+      }
+
+      .btn-primary:hover {
+        background: linear-gradient(135deg, #2563eb, #1d4ed8);
+        transform: translateY(-1px);
+      }
+
+      .btn-success {
+        background: rgba(16, 185, 129, 0.16);
+        border-color: rgba(16, 185, 129, 0.45);
+        color: #6ee7b7;
+      }
+
+      .btn-success:hover {
+        background: rgba(16, 185, 129, 0.26);
+      }
+
+      .btn-danger {
+        background: rgba(244, 63, 94, 0.12);
+        border-color: rgba(244, 63, 94, 0.35);
+        color: #fda4af;
+      }
+
+      .btn-danger:hover {
+        background: rgba(244, 63, 94, 0.22);
+      }
+
+      .btn-sm {
+        padding: 0.38rem 0.7rem;
+        font-size: 0.8rem;
+      }
+
+      .user-pill {
+        display: inline-flex;
+        align-items: center;
+        gap: 0.5rem;
+        padding: 0.35rem 0.75rem;
+        background: var(--bg-surface);
+        border: 1px solid var(--border);
+        border-radius: 999px;
+        font-size: 0.85rem;
+        color: var(--text-primary);
+      }
+
+      .avatar {
+        width: 24px;
+        height: 24px;
+        border-radius: 50%;
+        background: linear-gradient(135deg, var(--cyan), var(--accent));
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 0.75rem;
+        font-weight: 700;
+        color: #fff;
+      }
+
+      main {
+        flex: 1;
+        max-width: 1280px;
+        width: 100%;
+        margin: 0 auto;
+        padding: 1.5rem 1.25rem 3rem;
+      }
+
+      .view {
+        display: none;
+        animation: fadeIn 0.2s ease;
+      }
+
+      .view.active {
+        display: block;
+      }
+
+      @keyframes fadeIn {
+        from { opacity: 0; transform: translateY(4px); }
+        to { opacity: 1; transform: translateY(0); }
+      }
+
+      .arch-banner {
+        background: rgba(16, 185, 129, 0.1);
+        border: 1px solid rgba(16, 185, 129, 0.35);
+        border-radius: var(--radius-md);
+        padding: 0.85rem 1.1rem;
+        margin-bottom: 1.25rem;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 1rem;
+        flex-wrap: wrap;
+        font-size: 0.86rem;
+        color: #cbd5e1;
+      }
+
+      .explore-header {
+        display: flex;
+        flex-direction: column;
+        gap: 1.25rem;
+        margin-bottom: 1.75rem;
+        padding: 1.5rem;
+        background: linear-gradient(145deg, rgba(23, 28, 43, 0.9), rgba(17, 21, 31, 0.95));
+        border: 1px solid var(--border);
+        border-radius: var(--radius-lg);
+        box-shadow: 0 10px 30px rgba(0, 0, 0, 0.35);
+      }
+
+      .explore-top {
+        display: flex;
+        justify-content: space-between;
+        align-items: flex-start;
+        gap: 1rem;
+        flex-wrap: wrap;
+      }
+
+      .explore-title h1 {
+        font-size: 1.65rem;
+        font-weight: 700;
+        letter-spacing: -0.02em;
+        margin-bottom: 0.3rem;
+      }
+
+      .explore-title p {
+        color: var(--text-secondary);
+        font-size: 0.95rem;
+      }
+
+      .filter-bar {
+        display: flex;
+        gap: 0.75rem;
+        flex-wrap: wrap;
+        align-items: center;
+      }
+
+      .search-box {
+        position: relative;
+        flex: 1;
+        min-width: 240px;
+      }
+
+      .search-box svg {
+        position: absolute;
+        left: 0.85rem;
+        top: 50%;
+        transform: translateY(-50%);
+        color: var(--text-muted);
+        pointer-events: none;
+      }
+
+      input[type="text"],
+      input[type="email"],
+      input[type="password"],
+      select,
+      textarea {
+        width: 100%;
+        background: var(--bg-base);
+        border: 1px solid var(--border);
+        color: var(--text-primary);
+        border-radius: var(--radius-sm);
+        padding: 0.6rem 0.85rem;
+        font-family: var(--font-sans);
+        font-size: 0.9rem;
+        transition: border-color 0.15s ease, box-shadow 0.15s ease;
+      }
+
+      .search-box input {
+        padding-left: 2.45rem;
+      }
+
+      input:focus,
+      select:focus,
+      textarea:focus {
+        outline: none;
+        border-color: var(--border-focus);
+        box-shadow: 0 0 0 3px rgba(59, 130, 246, 0.15);
+      }
+
+      .select-wrapper {
+        min-width: 185px;
+      }
+
+      .projects-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fill, minmax(310px, 1fr));
+        gap: 1.25rem;
+      }
+
+      .project-card {
+        background: var(--bg-surface);
+        border: 1px solid var(--border);
+        border-radius: var(--radius-md);
+        overflow: hidden;
+        display: flex;
+        flex-direction: column;
+        transition: transform 0.18s ease, border-color 0.18s ease, box-shadow 0.18s ease;
+      }
+
+      .project-card:hover {
+        transform: translateY(-3px);
+        border-color: #3b496b;
+        box-shadow: 0 12px 28px rgba(0, 0, 0, 0.45), 0 0 0 1px rgba(59, 130, 246, 0.15);
+      }
+
+      .card-preview {
+        position: relative;
+        height: 175px;
+        background: #06080c;
+        border-bottom: 1px solid var(--border);
+        overflow: hidden;
+        cursor: pointer;
+      }
+
+      .card-preview iframe {
+        width: 200%;
+        height: 200%;
+        border: none;
+        transform: scale(0.5);
+        transform-origin: 0 0;
+        pointer-events: none;
+        background: #fff;
+      }
+
+      .card-preview-overlay {
+        position: absolute;
+        inset: 0;
+        background: linear-gradient(to top, rgba(9, 11, 16, 0.85) 0%, rgba(9, 11, 16, 0.15) 55%, transparent 100%);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        opacity: 0;
+        transition: opacity 0.18s ease;
+      }
+
+      .project-card:hover .card-preview-overlay {
+        opacity: 1;
+      }
+
+      .play-badge {
+        background: rgba(59, 130, 246, 0.92);
+        color: #fff;
+        padding: 0.45rem 0.95rem;
+        border-radius: 999px;
+        font-size: 0.82rem;
+        font-weight: 600;
+        display: inline-flex;
+        align-items: center;
+        gap: 0.4rem;
+        box-shadow: 0 4px 16px rgba(0, 0, 0, 0.5);
+      }
+
+      .visibility-badge {
+        position: absolute;
+        top: 0.65rem;
+        right: 0.65rem;
+        font-size: 0.72rem;
+        font-weight: 600;
+        padding: 0.22rem 0.55rem;
+        border-radius: 6px;
+        backdrop-filter: blur(8px);
+        display: inline-flex;
+        align-items: center;
+        gap: 0.3rem;
+        z-index: 2;
+      }
+
+      .vis-public {
+        background: rgba(16, 185, 129, 0.18);
+        border: 1px solid rgba(16, 185, 129, 0.4);
+        color: #6ee7b7;
+      }
+
+      .vis-restricted {
+        background: rgba(245, 158, 11, 0.18);
+        border: 1px solid rgba(245, 158, 11, 0.4);
+        color: #fcd34d;
+      }
+
+      .vis-private {
+        background: rgba(244, 63, 94, 0.18);
+        border: 1px solid rgba(244, 63, 94, 0.4);
+        color: #fda4af;
+      }
+
+      .card-body {
+        padding: 1rem 1.1rem;
+        flex: 1;
+        display: flex;
+        flex-direction: column;
+        gap: 0.5rem;
+      }
+
+      .card-title-row {
+        display: flex;
+        justify-content: space-between;
+        align-items: flex-start;
+        gap: 0.5rem;
+      }
+
+      .card-title {
+        font-size: 1.05rem;
+        font-weight: 600;
+        color: var(--text-primary);
+        cursor: pointer;
+      }
+
+      .card-title:hover {
+        color: var(--accent);
+      }
+
+      .card-desc {
+        font-size: 0.85rem;
+        color: var(--text-secondary);
+        display: -webkit-box;
+        -webkit-line-clamp: 2;
+        -webkit-box-orient: vertical;
+        overflow: hidden;
+        flex: 1;
+      }
+
+      .card-tags {
+        display: flex;
+        gap: 0.35rem;
+        flex-wrap: wrap;
+        margin-top: 0.2rem;
+      }
+
+      .tag {
+        font-family: var(--font-mono);
+        font-size: 0.72rem;
+        padding: 0.15rem 0.5rem;
+        border-radius: 5px;
+        background: var(--bg-elevated);
+        color: var(--cyan);
+        border: 1px solid rgba(6, 182, 212, 0.2);
+      }
+
+      .card-footer {
+        padding: 0.75rem 1.1rem;
+        border-top: 1px solid var(--border);
+        background: rgba(11, 14, 21, 0.5);
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 0.5rem;
+      }
+
+      .author-info {
+        display: flex;
+        align-items: center;
+        gap: 0.45rem;
+        font-size: 0.8rem;
+        color: var(--text-secondary);
+      }
+
+      .like-btn {
+        display: inline-flex;
+        align-items: center;
+        gap: 0.38rem;
+        padding: 0.35rem 0.65rem;
+        border-radius: 999px;
+        border: 1px solid var(--border);
+        background: var(--bg-elevated);
+        color: var(--text-secondary);
+        font-size: 0.82rem;
+        font-weight: 600;
+        cursor: pointer;
+        transition: all 0.15s ease;
+      }
+
+      .like-btn:hover {
+        border-color: rgba(244, 63, 94, 0.45);
+        color: #fda4af;
+      }
+
+      .like-btn.liked {
+        background: rgba(244, 63, 94, 0.16);
+        border-color: rgba(244, 63, 94, 0.5);
+        color: #fb7185;
+      }
+
+      .detail-topbar {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        flex-wrap: wrap;
+        gap: 1rem;
+        margin-bottom: 1.25rem;
+      }
+
+      .detail-meta {
+        display: flex;
+        flex-direction: column;
+        gap: 0.25rem;
+      }
+
+      .detail-meta h1 {
+        font-size: 1.5rem;
+        display: flex;
+        align-items: center;
+        gap: 0.65rem;
+        flex-wrap: wrap;
+      }
+
+      .sandbox-container {
+        background: var(--bg-surface);
+        border: 1px solid var(--border);
+        border-radius: var(--radius-lg);
+        overflow: hidden;
+        box-shadow: 0 14px 36px rgba(0, 0, 0, 0.45);
+        margin-bottom: 1.5rem;
+      }
+
+      .sandbox-toolbar {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        padding: 0.6rem 1rem;
+        background: var(--bg-elevated);
+        border-bottom: 1px solid var(--border);
+        gap: 0.75rem;
+        flex-wrap: wrap;
+      }
+
+      .window-dots {
+        display: flex;
+        align-items: center;
+        gap: 0.4rem;
+      }
+
+      .dot {
+        width: 11px;
+        height: 11px;
+        border-radius: 50%;
+      }
+
+      .dot-r { background: #ef4444; }
+      .dot-y { background: #f59e0b; }
+      .dot-g { background: #10b981; }
+
+      .sandbox-badge {
+        font-family: var(--font-mono);
+        font-size: 0.76rem;
+        color: var(--emerald);
+        background: rgba(16, 185, 129, 0.12);
+        border: 1px solid rgba(16, 185, 129, 0.3);
+        padding: 0.2rem 0.6rem;
+        border-radius: 6px;
+        display: inline-flex;
+        align-items: center;
+        gap: 0.35rem;
+      }
+
+      .sandbox-frame-wrap {
+        width: 100%;
+        height: 500px;
+        background: #ffffff;
+        position: relative;
+      }
+
+      .sandbox-frame-wrap iframe {
+        width: 100%;
+        height: 100%;
+        border: none;
+        display: block;
+      }
+
+      .code-inspector {
+        background: var(--bg-surface);
+        border: 1px solid var(--border);
+        border-radius: var(--radius-md);
+        overflow: hidden;
+      }
+
+      .code-tabs {
+        display: flex;
+        background: var(--bg-elevated);
+        border-bottom: 1px solid var(--border);
+        padding: 0 0.75rem;
+        gap: 0.25rem;
+        overflow-x: auto;
+      }
+
+      .code-tab {
+        padding: 0.65rem 1rem;
+        font-family: var(--font-mono);
+        font-size: 0.82rem;
+        color: var(--text-secondary);
+        background: transparent;
+        border: none;
+        border-bottom: 2px solid transparent;
+        cursor: pointer;
+      }
+
+      .code-tab.active {
+        color: var(--cyan);
+        border-bottom-color: var(--cyan);
+        font-weight: 600;
+      }
+
+      .code-readonly {
+        padding: 1rem;
+        font-family: var(--font-mono);
+        font-size: 0.84rem;
+        color: #e2e8f0;
+        background: #0b0e14;
+        overflow-x: auto;
+        max-height: 360px;
+        white-space: pre;
+        line-height: 1.55;
+      }
+
       .editor-layout {
-        grid-template-columns: 1fr;
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 1.25rem;
       }
-    }
 
-    .panel {
-      background: var(--bg-surface);
-      border: 1px solid var(--border);
-      border-radius: var(--radius-md);
-      padding: 1.25rem;
-      display: flex;
-      flex-direction: column;
-      gap: 1rem;
-    }
+      @media (max-width: 960px) {
+        .editor-layout {
+          grid-template-columns: 1fr;
+        }
+      }
 
-    .form-group {
-      display: flex;
-      flex-direction: column;
-      gap: 0.4rem;
-    }
+      .panel {
+        background: var(--bg-surface);
+        border: 1px solid var(--border);
+        border-radius: var(--radius-md);
+        padding: 1.25rem;
+        display: flex;
+        flex-direction: column;
+        gap: 1rem;
+      }
 
-    .form-group label {
-      font-size: 0.84rem;
-      font-weight: 600;
-      color: var(--text-secondary);
-    }
+      .form-group {
+        display: flex;
+        flex-direction: column;
+        gap: 0.4rem;
+      }
 
-    .form-row {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 0.85rem;
-    }
+      .form-group label {
+        font-size: 0.84rem;
+        font-weight: 600;
+        color: var(--text-secondary);
+      }
 
-    @media (max-width: 600px) {
       .form-row {
-        grid-template-columns: 1fr;
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 0.85rem;
       }
-    }
 
-    textarea.code-input {
-      font-family: var(--font-mono);
-      font-size: 0.84rem;
-      line-height: 1.5;
-      min-height: 290px;
-      resize: vertical;
-      background: #07090e;
-      color: #f8fafc;
-      tab-size: 2;
-    }
+      @media (max-width: 600px) {
+        .form-row {
+          grid-template-columns: 1fr;
+        }
+      }
 
-    /* Robust File Upload Label */
-    .file-dropzone {
-      display: block;
-      border: 1.5px dashed var(--border);
-      border-radius: var(--radius-sm);
-      padding: 1rem;
-      text-align: center;
-      background: rgba(9, 11, 16, 0.5);
-      cursor: pointer;
-      transition: border-color 0.15s ease, background 0.15s ease;
-      font-size: 0.84rem;
-      color: var(--text-secondary);
-      user-select: none;
-    }
+      textarea.code-input {
+        font-family: var(--font-mono);
+        font-size: 0.84rem;
+        line-height: 1.5;
+        min-height: 290px;
+        resize: vertical;
+        background: #07090e;
+        color: #f8fafc;
+        tab-size: 2;
+      }
 
-    .file-dropzone:hover,
-    .file-dropzone.dragover {
-      border-color: var(--accent);
-      background: rgba(59, 130, 246, 0.1);
-    }
+      .file-dropzone {
+        display: block;
+        border: 1.5px dashed var(--border);
+        border-radius: var(--radius-sm);
+        padding: 1rem;
+        text-align: center;
+        background: rgba(9, 11, 16, 0.5);
+        cursor: pointer;
+        transition: border-color 0.15s ease, background 0.15s ease;
+        font-size: 0.84rem;
+        color: var(--text-secondary);
+        user-select: none;
+      }
 
-    .uploaded-files-status {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 0.4rem;
-      margin-top: 0.35rem;
-    }
+      .file-dropzone:hover,
+      .file-dropzone.dragover {
+        border-color: var(--accent);
+        background: rgba(59, 130, 246, 0.1);
+      }
 
-    .file-chip {
-      font-family: var(--font-mono);
-      font-size: 0.74rem;
-      background: rgba(16, 185, 129, 0.14);
-      border: 1px solid rgba(16, 185, 129, 0.35);
-      color: #6ee7b7;
-      padding: 0.2rem 0.55rem;
-      border-radius: 6px;
-    }
+      .uploaded-files-status {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 0.4rem;
+        margin-top: 0.35rem;
+      }
 
-    .moderation-banner {
-      padding: 0.85rem 1rem;
-      border-radius: var(--radius-sm);
-      font-size: 0.86rem;
-      display: none;
-      align-items: flex-start;
-      gap: 0.65rem;
-    }
+      .file-chip {
+        font-family: var(--font-mono);
+        font-size: 0.74rem;
+        background: rgba(16, 185, 129, 0.14);
+        border: 1px solid rgba(16, 185, 129, 0.35);
+        color: #6ee7b7;
+        padding: 0.2rem 0.55rem;
+        border-radius: 6px;
+      }
 
-    .moderation-banner.error {
-      display: flex;
-      background: rgba(244, 63, 94, 0.14);
-      border: 1px solid rgba(244, 63, 94, 0.45);
-      color: #fecdd3;
-    }
+      .moderation-banner {
+        padding: 0.85rem 1rem;
+        border-radius: var(--radius-sm);
+        font-size: 0.86rem;
+        display: none;
+        align-items: flex-start;
+        gap: 0.65rem;
+      }
 
-    .moderation-banner.success {
-      display: flex;
-      background: rgba(16, 185, 129, 0.14);
-      border: 1px solid rgba(16, 185, 129, 0.45);
-      color: #a7f3d0;
-    }
+      .moderation-banner.error {
+        display: flex;
+        background: rgba(244, 63, 94, 0.14);
+        border: 1px solid rgba(244, 63, 94, 0.45);
+        color: #fecdd3;
+      }
 
-    .access-denied-card {
-      max-width: 520px;
-      margin: 3rem auto;
-      padding: 2rem;
-      text-align: center;
-      background: var(--bg-surface);
-      border: 1px solid rgba(244, 63, 94, 0.35);
-      border-radius: var(--radius-lg);
-      box-shadow: 0 16px 40px rgba(0, 0, 0, 0.45);
-    }
+      .moderation-banner.success {
+        display: flex;
+        background: rgba(16, 185, 129, 0.14);
+        border: 1px solid rgba(16, 185, 129, 0.45);
+        color: #a7f3d0;
+      }
 
-    .access-icon {
-      width: 54px;
-      height: 54px;
-      margin: 0 auto 1rem;
-      border-radius: 50%;
-      background: rgba(244, 63, 94, 0.15);
-      color: var(--rose);
-      display: flex;
-      align-items: center;
-      justify-content: center;
-    }
+      .access-denied-card {
+        max-width: 520px;
+        margin: 3rem auto;
+        padding: 2rem;
+        text-align: center;
+        background: var(--bg-surface);
+        border: 1px solid rgba(244, 63, 94, 0.35);
+        border-radius: var(--radius-lg);
+        box-shadow: 0 16px 40px rgba(0, 0, 0, 0.45);
+      }
 
-    .library-list {
-      display: flex;
-      flex-direction: column;
-      gap: 0.85rem;
-    }
+      .access-icon {
+        width: 54px;
+        height: 54px;
+        margin: 0 auto 1rem;
+        border-radius: 50%;
+        background: rgba(244, 63, 94, 0.15);
+        color: var(--rose);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+      }
 
-    .library-item {
-      background: var(--bg-surface);
-      border: 1px solid var(--border);
-      border-radius: var(--radius-md);
-      padding: 1rem 1.25rem;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 1rem;
-      flex-wrap: wrap;
-    }
+      .library-list {
+        display: flex;
+        flex-direction: column;
+        gap: 0.85rem;
+      }
 
-    .library-item-info {
-      display: flex;
-      flex-direction: column;
-      gap: 0.25rem;
-      min-width: 220px;
-    }
+      .library-item {
+        background: var(--bg-surface);
+        border: 1px solid var(--border);
+        border-radius: var(--radius-md);
+        padding: 1rem 1.25rem;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 1rem;
+        flex-wrap: wrap;
+      }
 
-    .library-item-actions {
-      display: flex;
-      align-items: center;
-      gap: 0.5rem;
-      flex-wrap: wrap;
-    }
+      .library-item-info {
+        display: flex;
+        flex-direction: column;
+        gap: 0.25rem;
+        min-width: 220px;
+      }
 
-    /* Share / Sync Modal & Modals */
-    .modal-backdrop {
-      position: fixed;
-      inset: 0;
-      background: rgba(3, 5, 9, 0.78);
-      backdrop-filter: blur(6px);
-      display: none;
-      align-items: center;
-      justify-content: center;
-      padding: 1rem;
-      z-index: 100;
-    }
+      .library-item-actions {
+        display: flex;
+        align-items: center;
+        gap: 0.5rem;
+        flex-wrap: wrap;
+      }
 
-    .modal-backdrop.open {
-      display: flex;
-    }
+      .modal-backdrop {
+        position: fixed;
+        inset: 0;
+        background: rgba(3, 5, 9, 0.78);
+        backdrop-filter: blur(6px);
+        display: none;
+        align-items: center;
+        justify-content: center;
+        padding: 1rem;
+        z-index: 100;
+      }
 
-    .modal-box {
-      width: 100%;
-      max-width: 480px;
-      background: var(--bg-surface);
-      border: 1px solid var(--border);
-      border-radius: var(--radius-lg);
-      padding: 1.5rem;
-      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.6);
-      display: flex;
-      flex-direction: column;
-      gap: 1rem;
-    }
+      .modal-backdrop.open {
+        display: flex;
+      }
 
-    .modal-header {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-    }
+      .modal-box {
+        width: 100%;
+        max-width: 480px;
+        background: var(--bg-surface);
+        border: 1px solid var(--border);
+        border-radius: var(--radius-lg);
+        padding: 1.5rem;
+        box-shadow: 0 20px 50px rgba(0, 0, 0, 0.6);
+        display: flex;
+        flex-direction: column;
+        gap: 1rem;
+      }
 
-    .quick-accounts {
-      display: flex;
-      gap: 0.5rem;
-      flex-wrap: wrap;
-    }
+      .modal-header {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+      }
 
-    .share-code-box {
-      font-family: var(--font-mono);
-      font-size: 0.78rem;
-      background: #07090e;
-      border: 1px solid var(--border);
-      border-radius: var(--radius-sm);
-      padding: 0.65rem;
-      color: var(--cyan);
-      word-break: break-all;
-      max-height: 110px;
-      overflow-y: auto;
-    }
+      .share-code-box {
+        font-family: var(--font-mono);
+        font-size: 0.78rem;
+        background: #07090e;
+        border: 1px solid var(--border);
+        border-radius: var(--radius-sm);
+        padding: 0.65rem;
+        color: var(--cyan);
+        word-break: break-all;
+        max-height: 110px;
+        overflow-y: auto;
+      }
 
-    .toast-container {
-      position: fixed;
-      bottom: 1.25rem;
-      right: 1.25rem;
-      z-index: 120;
-      display: flex;
-      flex-direction: column;
-      gap: 0.5rem;
-      max-width: 360px;
-    }
+      .toast-container {
+        position: fixed;
+        bottom: 1.25rem;
+        right: 1.25rem;
+        z-index: 120;
+        display: flex;
+        flex-direction: column;
+        gap: 0.5rem;
+        max-width: 360px;
+      }
 
-    .toast {
-      background: var(--bg-elevated);
-      border: 1px solid var(--border);
-      border-left: 4px solid var(--accent);
-      color: var(--text-primary);
-      padding: 0.75rem 1rem;
-      border-radius: var(--radius-sm);
-      font-size: 0.86rem;
-      box-shadow: 0 10px 25px rgba(0, 0, 0, 0.5);
-      animation: fadeIn 0.2s ease;
-    }
+      .toast {
+        background: var(--bg-elevated);
+        border: 1px solid var(--border);
+        border-left: 4px solid var(--accent);
+        color: var(--text-primary);
+        padding: 0.75rem 1rem;
+        border-radius: var(--radius-sm);
+        font-size: 0.86rem;
+        box-shadow: 0 10px 25px rgba(0, 0, 0, 0.5);
+        animation: fadeIn 0.2s ease;
+      }
 
-    .toast.error { border-left-color: var(--rose); }
-    .toast.success { border-left-color: var(--emerald); }
+      .toast.error { border-left-color: var(--rose); }
+      .toast.success { border-left-color: var(--emerald); }
 
-    .empty-state {
-      text-align: center;
-      padding: 3rem 1rem;
-      color: var(--text-secondary);
-      background: var(--bg-surface);
-      border: 1px dashed var(--border);
-      border-radius: var(--radius-md);
-    }
-  </style>
-</head>
-<body>
-
-  <!-- Top Navigation -->
-  <header>
-    <div class="nav-container">
-      <div class="brand" onclick="navigateTo('explore')">
-        <div class="brand-icon">
-          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
-            <polyline points="16 18 22 12 16 6"></polyline>
-            <polyline points="8 6 2 12 8 18"></polyline>
-          </svg>
-        </div>
-        <span>CodeHub</span>
-      </div>
-
-      <nav class="nav-links">
-        <button class="nav-btn active" id="nav-explore" onclick="navigateTo('explore')">
-          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
-          Entdecken
-        </button>
-        <button class="nav-btn" id="nav-create" onclick="handleCreateNav()">
-          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
-          Projekt erstellen
-        </button>
-        <button class="nav-btn" id="nav-library" onclick="handleLibraryNav()">
-          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 19a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h5l2 3h9a2 2 0 0 1 2 2z"/></svg>
-          Meine Bibliothek
-        </button>
-        <button class="nav-btn" onclick="openImportModal()">
-          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
-          Projekt-Code importieren
-        </button>
-      </nav>
-
-      <div class="nav-actions" id="auth-area"></div>
-    </div>
-  </header>
-
-  <main>
-    <!-- VIEW 1: EXPLORE / ENTDECKEN -->
-    <section id="view-explore" class="view active">
-      <div class="arch-banner">
-        <div>
-          <strong>Hinweis zur Sichtbarkeit:</strong> Alle im selben Browser angemeldeten Konten (z. B. <code>alex_dev</code> ↔ <code>mia_codes</code>) sehen öffentliche Projekte sofort gemeinsam. Da diese Standalone-App ohne zentralen Cloud-Server läuft, kannst du jedes öffentliche Projekt zusätzlich per <strong>Teilen-Code / Datei</strong> an andere Geräte weitergeben!
-        </div>
-        <button class="btn btn-sm" onclick="simulateVisitorView()">Als ausgeloggter Besucher testen</button>
-      </div>
-
-      <div class="explore-header">
-        <div class="explore-top">
-          <div class="explore-title">
-            <h1>Entdecke &amp; starte Community-Code</h1>
-            <p>Websites, Mini-Games und interaktive Experimente – direkt isoliert im Browser ausführbar.</p>
+      .empty-state {
+        text-align: center;
+        padding: 3rem 1rem;
+        color: var(--text-secondary);
+        background: var(--bg-surface);
+        border: 1px dashed var(--border);
+        border-radius: var(--radius-md);
+      }
+    </style>
+  </head>
+  <body>
+    <header>
+      <div class="nav-container">
+        <div class="brand" onclick="navigateTo('explore')">
+          <div class="brand-icon">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+              <polyline points="16 18 22 12 16 6"></polyline>
+              <polyline points="8 6 2 12 8 18"></polyline>
+            </svg>
           </div>
-          <button class="btn btn-primary" onclick="handleCreateNav()">
-            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
-            Neues Projekt veröffentlichen
+          <span>CodeHub</span>
+        </div>
+
+        <nav class="nav-links">
+          <button class="nav-btn active" id="nav-explore" onclick="navigateTo('explore')">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+            Entdecken
           </button>
-        </div>
+          <button class="nav-btn" id="nav-create" onclick="handleCreateNav()">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
+            Projekt erstellen
+          </button>
+          <button class="nav-btn" id="nav-library" onclick="handleLibraryNav()">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 19a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h5l2 3h9a2 2 0 0 1 2 2z"/></svg>
+            Meine Bibliothek
+          </button>
+          <button class="nav-btn" onclick="openImportModal()">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+            Projekt-Code importieren
+          </button>
+        </nav>
 
-        <div class="filter-bar">
-          <div class="search-box">
-            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
-            <input type="text" id="search-input" placeholder="Nach Projekten, Tags oder Autoren suchen..." oninput="renderExplore()" />
-          </div>
-          <div class="select-wrapper">
-            <select id="category-filter" onchange="renderExplore()">
-              <option value="all">Alle Kategorien</option>
-              <option value="Game">Games</option>
-              <option value="Website">Websites</option>
-              <option value="Tool">Tools &amp; UI</option>
-            </select>
-          </div>
-          <div class="select-wrapper">
-            <select id="sort-select" onchange="renderExplore()">
-              <option value="likes">Beliebteste (Likes)</option>
-              <option value="newest">Neueste zuerst</option>
-            </select>
-          </div>
-        </div>
+        <div class="nav-actions" id="auth-area"></div>
       </div>
+    </header>
 
-      <div class="projects-grid" id="explore-grid"></div>
-    </section>
-
-    <!-- VIEW 2: PROJECT DETAIL & LIVE SANDBOX -->
-    <section id="view-detail" class="view">
-      <div id="detail-content"></div>
-    </section>
-
-    <!-- VIEW 3: CREATE / EDIT PROJECT -->
-    <section id="view-editor" class="view">
-      <div class="detail-topbar">
-        <div class="detail-meta">
-          <h1 id="editor-heading">Neues Projekt erstellen</h1>
-          <p style="color: var(--text-secondary); font-size: 0.9rem;">Lade eine komplette HTML-Datei (inkl. CSS &amp; JS) oder einzelne Dateien hoch, oder schreibe deinen Code direkt.</p>
+    <main>
+      <section id="view-explore" class="view active">
+        <div class="arch-banner">
+          <div id="cloud-status-text">
+            <strong>Cloud-Sync verbunden:</strong> Öffentliche Veröffentlichungen werden in Supabase gespeichert und sind sofort für alle Besucher auf jedem Gerät sichtbar.
+          </div>
+          <button class="btn btn-sm" onclick="fetchProjectsFromCloud(true)">Jetzt aktualisieren</button>
         </div>
-        <button class="btn" onclick="navigateTo('explore')">Abbrechen</button>
-      </div>
 
-      <div id="moderation-alert" class="moderation-banner" style="margin-bottom: 1.25rem;"></div>
-
-      <div class="editor-layout">
-        <!-- Left Column: Metadata & Code Tabs -->
-        <div class="panel">
-          <div class="form-row">
-            <div class="form-group">
-              <label for="proj-title">Projekttitel *</label>
-              <input type="text" id="proj-title" placeholder="z. B. Neon Space Dodger" maxlength="60" />
+        <div class="explore-header">
+          <div class="explore-top">
+            <div class="explore-title">
+              <h1>Entdecke &amp; starte Community-Code</h1>
+              <p>Websites, Mini-Games und interaktive Experimente – direkt isoliert im Browser ausführbar.</p>
             </div>
-            <div class="form-group">
-              <label for="proj-category">Kategorie</label>
-              <select id="proj-category">
-                <option value="Website">Website</option>
-                <option value="Game">Game</option>
-                <option value="Tool">Tool &amp; UI</option>
+            <button class="btn btn-primary" onclick="handleCreateNav()">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
+              Neues Projekt veröffentlichen
+            </button>
+          </div>
+
+          <div class="filter-bar">
+            <div class="search-box">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+              <input type="text" id="search-input" placeholder="Nach Projekten, Tags oder Autoren suchen..." oninput="renderExplore()" />
+            </div>
+            <div class="select-wrapper">
+              <select id="category-filter" onchange="renderExplore()">
+                <option value="all">Alle Kategorien</option>
+                <option value="Game">Games</option>
+                <option value="Website">Websites</option>
+                <option value="Tool">Tools &amp; UI</option>
+              </select>
+            </div>
+            <div class="select-wrapper">
+              <select id="sort-select" onchange="renderExplore()">
+                <option value="likes">Beliebteste (Likes)</option>
+                <option value="newest">Neueste zuerst</option>
               </select>
             </div>
           </div>
-
-          <div class="form-group">
-            <label for="proj-desc">Kurzbeschreibung *</label>
-            <input type="text" id="proj-desc" placeholder="Worum geht es in deinem Projekt? Wie steuert man es?" maxlength="180" />
-          </div>
-
-          <div class="form-row">
-            <div class="form-group">
-              <label for="proj-visibility">Sichtbarkeit beim Veröffentlichen</label>
-              <select id="proj-visibility" onchange="toggleRestrictedField()">
-                <option value="public">Öffentlich (Für alle sichtbar)</option>
-                <option value="restricted">Eingeschränkt (Nur bestimmte Personen)</option>
-                <option value="private">Privat (Nur für mich)</option>
-              </select>
-            </div>
-            <div class="form-group">
-              <label for="proj-tags">Tags (kommagetrennt)</label>
-              <input type="text" id="proj-tags" placeholder="html, canvas, game, css" />
-            </div>
-          </div>
-
-          <div class="form-group" id="restricted-users-group" style="display: none;">
-            <label for="proj-allowed">Berechtigte Nutzernamen (kommagetrennt)</label>
-            <input type="text" id="proj-allowed" placeholder="z. B. alex_dev, mia_codes" />
-            <small style="color: var(--text-muted); font-size: 0.78rem;">Nur du und die hier eingetragenen Nutzer können dieses Projekt öffnen.</small>
-          </div>
-
-          <!-- Reliable Native Label + Drag & Drop File Upload -->
-          <div class="form-group">
-            <label for="file-upload-input">Dateien hochladen (.html, .htm, .css, .js, .txt, .json)</label>
-            <label for="file-upload-input" class="file-dropzone" id="file-dropzone">
-              <strong>Hier klicken zum Auswählen</strong> oder Datei hierher ziehen<br/>
-              <span style="font-size:0.78rem;color:var(--text-muted);">Komplette HTML-Dateien werden automatisch in HTML, CSS und JS aufgeteilt!</span>
-            </label>
-            <input type="file" id="file-upload-input" accept=".html,.htm,.css,.js,.txt,.json,text/html,text/css,text/javascript,application/javascript" multiple style="position:absolute;width:1px;height:1px;opacity:0;overflow:hidden;" onchange="handleFileUpload(event)" />
-            <div class="uploaded-files-status" id="uploaded-files-status"></div>
-          </div>
-
-          <!-- Code Editor Tabs -->
-          <div>
-            <div class="code-tabs" style="border: 1px solid var(--border); border-bottom: none; border-radius: var(--radius-sm) var(--radius-sm) 0 0;">
-              <button type="button" class="code-tab active" data-lang="html" onclick="switchEditorTab('html')">index.html</button>
-              <button type="button" class="code-tab" data-lang="css" onclick="switchEditorTab('css')">style.css</button>
-              <button type="button" class="code-tab" data-lang="js" onclick="switchEditorTab('js')">script.js</button>
-            </div>
-            <textarea id="code-editor-area" class="code-input" style="border-top-left-radius: 0; border-top-right-radius: 0;" spellcheck="false" oninput="syncEditorBuffer()"></textarea>
-          </div>
-
-          <div style="display: flex; gap: 0.75rem; justify-content: flex-end; flex-wrap: wrap;">
-            <button type="button" class="btn" onclick="updateEditorPreview()">
-              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polygon points="5 3 19 12 5 21 5 3"/></svg>
-              Vorschau aktualisieren
-            </button>
-            <button type="button" class="btn btn-primary" onclick="publishProject()">
-              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M22 2L11 13"/><polygon points="22 2 15 22 11 13 2 9 22 2"/></svg>
-              Prüfen &amp; Veröffentlichen
-            </button>
-          </div>
         </div>
 
-        <!-- Right Column: Live Sandbox Preview -->
-        <div class="panel" style="padding: 0; overflow: hidden;">
-          <div class="sandbox-toolbar">
-            <div class="window-dots">
-              <span class="dot dot-r"></span>
-              <span class="dot dot-y"></span>
-              <span class="dot dot-g"></span>
-              <span style="margin-left: 0.5rem; font-size: 0.82rem; color: var(--text-secondary);">Live-Vorschau (Isolierte Sandbox)</span>
-            </div>
-            <span class="sandbox-badge">sandbox="allow-scripts"</span>
-          </div>
-          <div class="sandbox-frame-wrap" style="height: 100%; min-height: 520px;">
-            <iframe id="editor-preview-frame" sandbox="allow-scripts" title="Editor Live-Vorschau"></iframe>
-          </div>
-        </div>
-      </div>
-    </section>
+        <div class="projects-grid" id="explore-grid"></div>
+      </section>
 
-    <!-- VIEW 4: PERSONAL LIBRARY / MEINE BIBLIOTHEK -->
-    <section id="view-library" class="view">
-      <div class="detail-topbar">
-        <div class="detail-meta">
-          <h1>Meine Bibliothek</h1>
-          <p style="color: var(--text-secondary); font-size: 0.9rem;">Verwalte deine veröffentlichten, eingeschränkten und privaten Projekte.</p>
-        </div>
-        <button class="btn btn-primary" onclick="openCreateEditor()">+ Neues Projekt</button>
-      </div>
+      <section id="view-detail" class="view">
+        <div id="detail-content"></div>
+      </section>
 
-      <div id="library-container" class="library-list"></div>
-    </section>
-  </main>
-
-  <!-- Authentication Modal -->
-  <div class="modal-backdrop" id="auth-modal">
-    <div class="modal-box">
-      <div class="modal-header">
-        <h2 id="auth-modal-title" style="font-size: 1.2rem;">Bei CodeHub anmelden</h2>
-        <button class="btn btn-sm" onclick="closeAuthModal()">✕</button>
-      </div>
-      <p style="font-size: 0.85rem; color: var(--text-secondary);">
-        Melde dich an, um Projekte zu veröffentlichen, Sichtbarkeiten zu steuern und Projekte zu liken.
-      </p>
-
-      <div class="form-group">
-        <label for="auth-username">Nutzername</label>
-        <input type="text" id="auth-username" placeholder="z. B. alex_dev" />
-      </div>
-      <div class="form-group">
-        <label for="auth-password">Passwort</label>
-        <input type="password" id="auth-password" placeholder="••••••••" />
-      </div>
-
-      <button class="btn btn-primary" style="width: 100%;" onclick="submitAuth()">Anmelden / Konto erstellen</button>
-
-      <div style="border-top: 1px solid var(--border); padding-top: 0.85rem;">
-        <div style="font-size: 0.78rem; color: var(--text-muted); margin-bottom: 0.5rem;">Schnell-Login (Teste den Kontowechsel – öffentliche Projekte bleiben für alle sichtbar):</div>
-        <div class="quick-accounts">
-          <button type="button" class="btn btn-sm" onclick="quickLogin('alex_dev')">alex_dev</button>
-          <button type="button" class="btn btn-sm" onclick="quickLogin('mia_codes')">mia_codes</button>
-          <button type="button" class="btn btn-sm" onclick="quickLogin('guest_coder')">guest_coder</button>
-        </div>
-      </div>
-    </div>
-  </div>
-
-  <!-- Share / Export Modal -->
-  <div class="modal-backdrop" id="share-modal">
-    <div class="modal-box">
-      <div class="modal-header">
-        <h2 style="font-size: 1.15rem;">Projekt teilen &amp; übertragen</h2>
-        <button class="btn btn-sm" onclick="closeShareModal()">✕</button>
-      </div>
-      <p style="font-size: 0.85rem; color: var(--text-secondary);">
-        Kopiere diesen <strong>CodeHub-Share-String</strong> und sende ihn an andere Nutzer. Diese können ihn unter <em>„Projekt-Code importieren“</em> sofort in ihrem Browser laden!
-      </p>
-      <div class="share-code-box" id="share-code-output"></div>
-      <div style="display:flex; gap:0.6rem; justify-content:flex-end; flex-wrap:wrap;">
-        <button type="button" class="btn" id="download-html-btn">Als .html herunterladen</button>
-        <button type="button" class="btn btn-primary" onclick="copyShareCode()">Share-Code kopieren</button>
-      </div>
-    </div>
-  </div>
-
-  <!-- Import Project Modal -->
-  <div class="modal-backdrop" id="import-modal">
-    <div class="modal-box">
-      <div class="modal-header">
-        <h2 style="font-size: 1.15rem;">Geteiltes Projekt importieren</h2>
-        <button class="btn btn-sm" onclick="closeImportModal()">✕</button>
-      </div>
-      <p style="font-size: 0.85rem; color: var(--text-secondary);">
-        Füge hier einen CodeHub-Share-Code ein, um ein von jemand anderem veröffentlichtes Projekt in deine Übersicht zu laden:
-      </p>
-      <textarea id="import-code-input" rows="4" placeholder="CODEHUB_V1:..." style="font-family:var(--font-mono);font-size:0.8rem;"></textarea>
-      <div style="display:flex; gap:0.6rem; justify-content:flex-end;">
-        <button type="button" class="btn" onclick="closeImportModal()">Abbrechen</button>
-        <button type="button" class="btn btn-primary" onclick="importSharedProject()">Importieren &amp; Öffnen</button>
-      </div>
-    </div>
-  </div>
-
-  <!-- Toast Container -->
-  <div class="toast-container" id="toast-container"></div>
-
-  <script>
-    // ==========================================
-    // 1. STATE & INITIAL SEED DATA
-    // ==========================================
-    const STORAGE_KEY_PROJECTS = 'codehub_projects_v1';
-    const STORAGE_KEY_USER = 'codehub_current_user_v1';
-
-    const DEFAULT_PROJECTS = [
-      {
-        id: 'proj-neon-dodger',
-        title: 'Neon Astro Dodger',
-        description: 'Weiche den herabstürzenden Asteroiden aus! Steuerung mit Pfeiltasten oder Touch/Klick links & rechts.',
-        category: 'Game',
-        tags: ['canvas', 'game', 'arcade'],
-        author: 'alex_dev',
-        visibility: 'public',
-        allowedUsers: [],
-        likes: ['mia_codes', 'guest_coder', 'dev_lukas', 'sarah_js'],
-        createdAt: Date.now() - 86400000 * 3,
-        html: `<div id="hud">Punkte: <span id="score">0</span></div>\n<canvas id="c"></canvas>\n<div id="msg">Klicke oder nutze ◀ ▶ zum Ausweichen</div>`,
-        css: `body{margin:0;background:#070913;color:#38bdf8;font-family:monospace;overflow:hidden;display:flex;flex-direction:column;align-items:center;justify-content:center;height:100vh}canvas{border:1px solid #1e293b;background:#0b1021;box-shadow:0 0 25px rgba(56,189,248,.18);max-width:95vw;max-height:75vh}#hud{font-size:18px;margin-bottom:8px;font-weight:bold}#msg{font-size:12px;color:#94a3b8;margin-top:8px}`,
-        js: `const c=document.getElementById('c'),ctx=c.getContext('2d');c.width=360;c.height=420;let px=165,score=0,over=false,obs=[];function spawn(){obs.push({x:Math.random()*330,y:-20,s:18+Math.random()*16,v:2.6+score*0.04})}setInterval(()=>{if(!over)spawn()},650);window.addEventListener('keydown',e=>{if(e.key==='ArrowLeft')px=Math.max(10,px-28);if(e.key==='ArrowRight')px=Math.min(320,px+28);if(over&&e.key===' ')reset()});c.addEventListener('pointerdown',e=>{if(over){reset();return}const r=c.getBoundingClientRect();px+=(e.clientX-r.left<r.width/2?-32:32);px=Math.max(10,Math.min(320,px))});function reset(){obs=[];score=0;over=false;document.getElementById('score').textContent=0;loop()}function loop(){if(over)return;ctx.clearRect(0,0,360,420);ctx.fillStyle='#38bdf8';ctx.fillRect(px,380,30,14);ctx.fillStyle='#f43f5e';for(let o of obs){o.y+=o.v;ctx.fillRect(o.x,o.y,o.s,o.s);if(o.x<px+30&&o.x+o.s>px&&o.y<394&&o.y+o.s>380){over=true;ctx.fillStyle='#fff';ctx.font='18px monospace';ctx.fillText('GAME OVER - Klick Neustart',45,210);return}if(o.y>420&&!o.p){o.p=true;score++;document.getElementById('score').textContent=score}}requestAnimationFrame(loop)}loop();`
-      },
-      {
-        id: 'proj-cyber-clock',
-        title: 'Cyberpunk Matrix Clock & Stats',
-        description: 'Futuristische Echtzeit-Uhr mit animiertem Puls-Ring und interaktivem Farbwechsel per Klick.',
-        category: 'Website',
-        tags: ['css', 'ui', 'clock'],
-        author: 'mia_codes',
-        visibility: 'public',
-        allowedUsers: [],
-        likes: ['alex_dev', 'guest_coder', 'nina_ui'],
-        createdAt: Date.now() - 86400000 * 2,
-        html: `<div class="card" id="box">\n  <div class="label">SYSTEM ZEIT // LIVE</div>\n  <div class="time" id="clock">00:00:00</div>\n  <div class="date" id="date">Lade Datum...</div>\n  <button id="themeBtn">Akzentfarbe wechseln</button>\n</div>`,
-        css: `body{margin:0;height:100vh;display:flex;align-items:center;justify-content:center;background:#090d16;font-family:monospace;color:#e2e8f0}.card{padding:2rem 2.5rem;border-radius:16px;background:#111827;border:1px solid #1f2937;text-align:center;box-shadow:0 0 35px rgba(16,185,129,.2);transition:.3s}.label{font-size:.75rem;letter-spacing:.15em;color:#10b981;margin-bottom:.5rem}.time{font-size:2.6rem;font-weight:700;letter-spacing:.05em}.date{font-size:.85rem;color:#94a3b8;margin:.5rem 0 1.2rem}button{background:#10b981;color:#042f2e;border:none;padding:.55rem 1.1rem;border-radius:8px;font-weight:700;cursor:pointer}`,
-        js: `const colors=['#10b981','#06b6d4','#f59e0b','#ec4899'];let idx=0;function tick(){const n=new Date();document.getElementById('clock').textContent=n.toLocaleTimeString('de-DE');document.getElementById('date').textContent=n.toLocaleDateString('de-DE',{weekday:'long',day:'2-digit',month:'long'})}setInterval(tick,1000);tick();document.getElementById('themeBtn').onclick=()=>{idx=(idx+1)%colors.length;const c=colors[idx];document.querySelector('.label').style.color=c;document.getElementById('themeBtn').style.background=c;document.getElementById('box').style.boxShadow='0 0 35px '+c+'44'};`
-      },
-      {
-        id: 'proj-json-formatter',
-        title: 'Live Passwort- & Entropie-Generator',
-        description: 'Kompaktes Entwickler-Tool zur Generierung sicherer Passwörter mit Stärke-Anzeige und Kopierfunktion.',
-        category: 'Tool',
-        tags: ['tool', 'security', 'js'],
-        author: 'alex_dev',
-        visibility: 'public',
-        allowedUsers: [],
-        likes: ['mia_codes'],
-        createdAt: Date.now() - 86400000 * 1,
-        html: `<div class="wrap">\n  <h3>KeyGen Studio</h3>\n  <div class="out" id="pw">Klicke auf Generieren</div>\n  <label>Länge: <span id="lenVal">16</span></label>\n  <input type="range" id="len" min="8" max="32" value="16">\n  <button id="gen">Neues Passwort</button>\n</div>`,
-        css: `body{margin:0;height:100vh;display:flex;align-items:center;justify-content:center;background:#0a0f1c;color:#f8fafc;font-family:sans-serif}.wrap{width:300px;background:#131b2e;padding:1.4rem;border-radius:14px;border:1px solid #26324d;display:flex;flex-direction:column;gap:.75rem}h3{margin:0;color:#60a5fa}.out{background:#070b14;padding:.75rem;border-radius:8px;font-family:monospace;font-size:.95rem;word-break:break-all;border:1px solid #1e293b;color:#34d399}button{background:#3b82f6;color:#fff;border:none;padding:.65rem;border-radius:8px;font-weight:600;cursor:pointer}`,
-        js: `const chars='ABCDEFGHJKLMNPQRSTUVWXYZabcdefghijkmnopqrstuvwxyz23456789!@#$%&*';const len=document.getElementById('len'),val=document.getElementById('lenVal'),out=document.getElementById('pw');function make(){const l=+len.value;val.textContent=l;let s='';for(let i=0;i<l;i++)s+=chars[Math.floor(Math.random()*chars.length)];out.textContent=s}len.oninput=make;document.getElementById('gen').onclick=make;make();`
-      },
-      {
-        id: 'proj-secret-prototype',
-        title: 'Team-Beta: Physik-Partikel-Sandbox',
-        description: 'Eingeschränktes Vorschau-Projekt nur für alex_dev und mia_codes.',
-        category: 'Game',
-        tags: ['beta', 'particles', 'restricted'],
-        author: 'alex_dev',
-        visibility: 'restricted',
-        allowedUsers: ['mia_codes'],
-        likes: ['mia_codes'],
-        createdAt: Date.now() - 3600000 * 5,
-        html: `<canvas id="p"></canvas>`,
-        css: `body{margin:0;overflow:hidden;background:#05070d}canvas{display:block}`,
-        js: `const c=document.getElementById('p'),x=c.getContext('2d');c.width=innerWidth;c.height=innerHeight;let pts=[];c.onmousemove=e=>{for(let i=0;i<5;i++)pts.push({x:e.clientX,y:e.clientY,vx:(Math.random()-.5)*4,vy:(Math.random()-.5)*4,l:60,c:'hsl('+(Date.now()%360)+',80%,60%)'})};function anim(){x.fillStyle='rgba(5,7,13,0.2)';x.fillRect(0,0,c.width,c.height);pts=pts.filter(p=>p.l>0);for(let p of pts){p.x+=p.vx;p.y+=p.vy;p.l--;x.fillStyle=p.c;x.fillRect(p.x,p.y,4,4)}requestAnimationFrame(anim)}anim();`
-      }
-    ];
-
-    function loadProjectsFromStorage() {
-      try {
-        const raw = localStorage.getItem(STORAGE_KEY_PROJECTS);
-        if (!raw) return [...DEFAULT_PROJECTS];
-        const parsed = JSON.parse(raw);
-        return Array.isArray(parsed) && parsed.length > 0 ? parsed : [...DEFAULT_PROJECTS];
-      } catch (e) {
-        return [...DEFAULT_PROJECTS];
-      }
-    }
-
-    let projects = loadProjectsFromStorage();
-    let currentUser = null;
-    try {
-      currentUser = JSON.parse(localStorage.getItem(STORAGE_KEY_USER)) || null;
-    } catch (e) {
-      currentUser = null;
-    }
-
-    let editingProjectId = null;
-    let activeEditorLang = 'html';
-    let editorBuffer = { html: '', css: '', js: '' };
-
-    function saveProjects() {
-      try {
-        localStorage.setItem(STORAGE_KEY_PROJECTS, JSON.stringify(projects));
-      } catch (e) {
-        showToast('Speicherlimit erreicht – Projekt bleibt für diese Sitzung aktiv.', 'error');
-      }
-    }
-
-    function saveUser() {
-      try {
-        if (currentUser) {
-          localStorage.setItem(STORAGE_KEY_USER, JSON.stringify(currentUser));
-        } else {
-          localStorage.removeItem(STORAGE_KEY_USER);
-        }
-      } catch (e) {}
-      renderAuthArea();
-    }
-
-    // Listen to storage changes across browser tabs so publishing updates other tabs live
-    window.addEventListener('storage', (e) => {
-      if (e.key === STORAGE_KEY_PROJECTS) {
-        projects = loadProjectsFromStorage();
-        renderExplore();
-      }
-    });
-
-    // ==========================================
-    // 2. ACCESS CONTROL & SANDBOX BUILDER
-    // ==========================================
-    function canUserViewProject(project, user) {
-      if (!project) return false;
-      if (project.visibility === 'public') return true;
-      if (!user) return false;
-      if (project.author.toLowerCase() === user.username.toLowerCase()) return true;
-      if (project.visibility === 'restricted') {
-        return (project.allowedUsers || []).some(
-          u => u.trim().toLowerCase() === user.username.toLowerCase()
-        );
-      }
-      return false;
-    }
-
-    function buildSandboxSrcdoc(html, css, js) {
-      const trimmedHtml = (html || '').trim();
-      // Check if user uploaded a complete HTML document (with <html> or <!DOCTYPE>)
-      const isFullDocument = /^<!doctype/i.test(trimmedHtml) || /<html[\s>]/i.test(trimmedHtml);
-
-      if (isFullDocument) {
-        let doc = trimmedHtml;
-        if (css && css.trim()) {
-          const styleTag = `<style>\n${css}\n</style>`;
-          doc = /<\/head>/i.test(doc)
-            ? doc.replace(/<\/head>/i, `${styleTag}\n</head>`)
-            : `${styleTag}\n${doc}`;
-        }
-        if (js && js.trim()) {
-          const scriptTag = `<script>\ntry {\n${js}\n} catch (err) { document.body.insertAdjacentHTML('beforeend', '<pre style="color:#f43f5e;background:#1a0b10;padding:8px;font-family:monospace;font-size:12px;">Runtime-Fehler: ' + err.message + '</pre>'); }\n<\/script>`;
-          doc = /<\/body>/i.test(doc)
-            ? doc.replace(/<\/body>/i, `${scriptTag}\n</body>`)
-            : `${doc}\n${scriptTag}`;
-        }
-        return doc;
-      }
-
-      return `<!DOCTYPE html>
-<html lang="de">
-<head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <style>${css || ''}</style>
-</head>
-<body>
-  ${html || ''}
-  <script>
-    try {
-      ${js || ''}
-    } catch (err) {
-      document.body.insertAdjacentHTML('beforeend', '<pre style="color:#f43f5e;background:#1a0b10;padding:8px;font-family:monospace;font-size:12px;">Runtime-Fehler: ' + err.message + '</pre>');
-    }
-  <\/script>
-</body>
-</html>`;
-    }
-
-    // Automatic Content Moderation Engine
-    function runAutomaticContentModeration(title, desc, html, css, js) {
-      const combinedText = `${title} ${desc} ${html} ${css} ${js}`.toLowerCase();
-
-      const blockedTerms = [
-        { word: 'beleidigung', reason: 'Anstößige oder beleidigende Sprache erkannt.' },
-        { word: 'hassrede', reason: 'Hassrede oder diskriminierende Inhalte sind nicht erlaubt.' },
-        { word: 'malware', reason: 'Potenziell schädlicher Code-Begriff erkannt.' },
-        { word: 'phishing', reason: 'Phishing-Inhalte verstoßen gegen die Sicherheitsrichtlinien.' },
-        { word: 'nsfw', reason: 'Nicht jugendfreie (NSFW) Inhalte sind untersagt.' },
-        { word: 'casino-scam', reason: 'Betrügerische Inhalte wurden blockiert.' },
-        { word: 'window.top.location', reason: 'Unerlaubter Zugriff auf das übergeordnete Browserfenster (Sandbox-Ausbruch).' },
-        { word: 'document.cookie', reason: 'Unzulässiger Zugriff auf Cookies erkannt.' }
-      ];
-
-      for (const rule of blockedTerms) {
-        if (combinedText.includes(rule.word)) {
-          return {
-            approved: false,
-            reason: `Automatische Inhaltsprüfung fehlgeschlagen: ${rule.reason} (Auslöser: "${rule.word}"). Bitte überarbeite deinen Code oder Text.`
-          };
-        }
-      }
-
-      if (!html.trim() && !js.trim() && !css.trim()) {
-        return {
-          approved: false,
-          reason: 'Leeres Projekt: Bitte füge mindestens HTML-, CSS- oder JavaScript-Code hinzu.'
-        };
-      }
-
-      return { approved: true };
-    }
-
-    function escapeHtml(str) {
-      return String(str)
-        .replace(/&/g, '&amp;')
-        .replace(/</g, '&lt;')
-        .replace(/>/g, '&gt;')
-        .replace(/"/g, '&quot;');
-    }
-
-    function showToast(message, type = 'info') {
-      const container = document.getElementById('toast-container');
-      const el = document.createElement('div');
-      el.className = `toast ${type}`;
-      el.textContent = message;
-      container.appendChild(el);
-      setTimeout(() => el.remove(), 4000);
-    }
-
-    // ==========================================
-    // 3. AUTHENTICATION FLOW
-    // ==========================================
-    function renderAuthArea() {
-      const area = document.getElementById('auth-area');
-      if (currentUser) {
-        area.innerHTML = `
-          <div class="user-pill">
-            <span class="avatar">${escapeHtml(currentUser.username[0].toUpperCase())}</span>
-            <span>${escapeHtml(currentUser.username)}</span>
-          </div>
-          <button class="btn btn-sm" onclick="logout()">Abmelden</button>
-        `;
-      } else {
-        area.innerHTML = `
-          <button class="btn btn-primary btn-sm" onclick="openAuthModal()">Anmelden / Registrieren</button>
-        `;
-      }
-    }
-
-    function openAuthModal() {
-      document.getElementById('auth-modal').classList.add('open');
-      document.getElementById('auth-username').focus();
-    }
-
-    function closeAuthModal() {
-      document.getElementById('auth-modal').classList.remove('open');
-    }
-
-    function submitAuth() {
-      const username = document.getElementById('auth-username').value.trim();
-      if (!username || username.length < 2) {
-        showToast('Bitte gib einen gültigen Nutzernamen (mind. 2 Zeichen) ein.', 'error');
-        return;
-      }
-      currentUser = { username };
-      saveUser();
-      closeAuthModal();
-      showToast(`Willkommen bei CodeHub, ${username}!`, 'success');
-      renderExplore();
-      if (document.getElementById('view-library').classList.contains('active')) {
-        renderLibrary();
-      }
-    }
-
-    function quickLogin(username) {
-      currentUser = { username };
-      saveUser();
-      closeAuthModal();
-      showToast(`Als ${username} angemeldet.`, 'success');
-      renderExplore();
-      if (document.getElementById('view-library').classList.contains('active')) {
-        renderLibrary();
-      }
-    }
-
-    function logout() {
-      currentUser = null;
-      saveUser();
-      showToast('Du wurdest abgemeldet – du siehst jetzt alle öffentlichen Projekte als Besucher.');
-      navigateTo('explore');
-    }
-
-    function simulateVisitorView() {
-      currentUser = null;
-      saveUser();
-      navigateTo('explore');
-      showToast('Besucher-Ansicht aktiv: Alle öffentlichen Projekte sind sichtbar!', 'success');
-    }
-
-    // ==========================================
-    // 4. NAVIGATION
-    // ==========================================
-    function navigateTo(viewName) {
-      document.querySelectorAll('.view').forEach(v => v.classList.remove('active'));
-      document.querySelectorAll('.nav-btn').forEach(b => b.classList.remove('active'));
-
-      document.getElementById(`view-${viewName}`).classList.add('active');
-      const navBtn = document.getElementById(`nav-${viewName}`);
-      if (navBtn) navBtn.classList.add('active');
-
-      if (viewName === 'explore') renderExplore();
-      if (viewName === 'library') renderLibrary();
-      window.scrollTo({ top: 0, behavior: 'smooth' });
-    }
-
-    function handleCreateNav() {
-      if (!currentUser) {
-        showToast('Bitte melde dich an, um ein eigenes Projekt zu erstellen.', 'error');
-        openAuthModal();
-        return;
-      }
-      openCreateEditor();
-    }
-
-    function handleLibraryNav() {
-      if (!currentUser) {
-        showToast('Bitte melde dich an, um deine persönliche Bibliothek zu öffnen.', 'error');
-        openAuthModal();
-        return;
-      }
-      navigateTo('library');
-    }
-
-    // ==========================================
-    // 5. EXPLORE VIEW & LIKES
-    // ==========================================
-    function getVisibilityBadge(vis) {
-      if (vis === 'public') return `<span class="visibility-badge vis-public">Öffentlich</span>`;
-      if (vis === 'restricted') return `<span class="visibility-badge vis-restricted">Eingeschränkt</span>`;
-      return `<span class="visibility-badge vis-private">Privat</span>`;
-    }
-
-    function renderExplore() {
-      const grid = document.getElementById('explore-grid');
-      const query = document.getElementById('search-input').value.trim().toLowerCase();
-      const cat = document.getElementById('category-filter').value;
-      const sort = document.getElementById('sort-select').value;
-
-      // Every visitor and logged-in user sees ALL public projects
-      let visibleProjects = projects.filter(p => {
-        if (p.visibility === 'public') return true;
-        return currentUser && canUserViewProject(p, currentUser);
-      });
-
-      if (cat !== 'all') {
-        visibleProjects = visibleProjects.filter(p => p.category === cat);
-      }
-
-      if (query) {
-        visibleProjects = visibleProjects.filter(p =>
-          p.title.toLowerCase().includes(query) ||
-          p.description.toLowerCase().includes(query) ||
-          p.author.toLowerCase().includes(query) ||
-          (p.tags || []).some(t => t.toLowerCase().includes(query))
-        );
-      }
-
-      if (sort === 'likes') {
-        visibleProjects.sort((a, b) => (b.likes?.length || 0) - (a.likes?.length || 0));
-      } else {
-        visibleProjects.sort((a, b) => b.createdAt - a.createdAt);
-      }
-
-      if (visibleProjects.length === 0) {
-        grid.innerHTML = `<div class="empty-state" style="grid-column: 1/-1;">Keine passenden Projekte gefunden. Passe deine Suche an oder erstelle ein neues Projekt!</div>`;
-        return;
-      }
-
-      grid.innerHTML = visibleProjects.map(p => {
-        const isLiked = currentUser && (p.likes || []).includes(currentUser.username);
-        const srcdoc = buildSandboxSrcdoc(p.html, p.css, p.js);
-        return `
-          <article class="project-card">
-            <div class="card-preview" onclick="openProjectDetail('${p.id}')">
-              ${p.visibility !== 'public' ? getVisibilityBadge(p.visibility) : ''}
-              <iframe sandbox="allow-scripts" loading="lazy" srcdoc="${escapeHtml(srcdoc)}" title="${escapeHtml(p.title)}"></iframe>
-              <div class="card-preview-overlay">
-                <span class="play-badge">
-                  <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><polygon points="5 3 19 12 5 21 5 3"/></svg>
-                  Live ausführen
-                </span>
-              </div>
-            </div>
-            <div class="card-body">
-              <div class="card-title-row">
-                <h2 class="card-title" onclick="openProjectDetail('${p.id}')">${escapeHtml(p.title)}</h2>
-              </div>
-              <p class="card-desc">${escapeHtml(p.description)}</p>
-              <div class="card-tags">
-                <span class="tag">${escapeHtml(p.category)}</span>
-                ${(p.tags || []).map(t => `<span class="tag">#${escapeHtml(t)}</span>`).join('')}
-              </div>
-            </div>
-            <div class="card-footer">
-              <div class="author-info">
-                <span class="avatar" style="width:20px;height:20px;font-size:0.68rem;">${escapeHtml(p.author[0].toUpperCase())}</span>
-                <span>${escapeHtml(p.author)}</span>
-              </div>
-              <button class="like-btn ${isLiked ? 'liked' : ''}" onclick="toggleLike('${p.id}', event)" title="Projekt liken">
-                <svg width="14" height="14" viewBox="0 0 24 24" fill="${isLiked ? 'currentColor' : 'none'}" stroke="currentColor" stroke-width="2.2">
-                  <path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"></path>
-                </svg>
-                <span>${(p.likes || []).length}</span>
-              </button>
-            </div>
-          </article>
-        `;
-      }).join('');
-    }
-
-    function toggleLike(projectId, event) {
-      if (event) event.stopPropagation();
-      if (!currentUser) {
-        showToast('Melde dich an, um Projekte zu liken!', 'error');
-        openAuthModal();
-        return;
-      }
-      const project = projects.find(p => p.id === projectId);
-      if (!project || !canUserViewProject(project, currentUser)) return;
-
-      project.likes = project.likes || [];
-      const idx = project.likes.indexOf(currentUser.username);
-      if (idx === -1) {
-        project.likes.push(currentUser.username);
-      } else {
-        project.likes.splice(idx, 1);
-      }
-      saveProjects();
-
-      if (document.getElementById('view-explore').classList.contains('active')) {
-        renderExplore();
-      }
-      if (document.getElementById('view-detail').classList.contains('active')) {
-        openProjectDetail(projectId);
-      }
-    }
-
-    // ==========================================
-    // 6. PROJECT DETAIL & ACCESS PROTECTION
-    // ==========================================
-    function openProjectDetail(projectId) {
-      const project = projects.find(p => p.id === projectId);
-      const container = document.getElementById('detail-content');
-
-      document.querySelectorAll('.view').forEach(v => v.classList.remove('active'));
-      document.querySelectorAll('.nav-btn').forEach(b => b.classList.remove('active'));
-      document.getElementById('view-detail').classList.add('active');
-
-      if (!project) {
-        container.innerHTML = `<div class="access-denied-card"><h2>Projekt nicht gefunden</h2><p style="color:var(--text-secondary);margin:0.75rem 0 1.25rem;">Dieses Projekt existiert nicht mehr.</p><button class="btn btn-primary" onclick="navigateTo('explore')">Zurück zur Übersicht</button></div>`;
-        return;
-      }
-
-      if (!canUserViewProject(project, currentUser)) {
-        const reasonText = project.visibility === 'private'
-          ? 'Dieses Projekt ist vom Besitzer als Privat eingestuft und nur für den Ersteller sichtbar.'
-          : 'Dieses Projekt ist eingeschränkt und nur für freigegebene Nutzer zugänglich.';
-
-        container.innerHTML = `
-          <div class="access-denied-card">
-            <div class="access-icon">
-              <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><rect x="3" y="11" width="18" height="11" rx="2" ry="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>
-            </div>
-            <h2>Zugriff verweigert</h2>
-            <p style="color: var(--text-secondary); margin: 0.75rem 0 1.25rem;">${reasonText}</p>
-            <div style="display:flex; gap:0.65rem; justify-content:center; flex-wrap:wrap;">
-              ${!currentUser ? `<button class="btn btn-primary" onclick="openAuthModal()">Anmelden</button>` : ''}
-              <button class="btn" onclick="navigateTo('explore')">Zurück zu Entdecken</button>
-            </div>
-          </div>
-        `;
-        return;
-      }
-
-      const isLiked = currentUser && (project.likes || []).includes(currentUser.username);
-      const isOwner = currentUser && currentUser.username.toLowerCase() === project.author.toLowerCase();
-      const srcdoc = buildSandboxSrcdoc(project.html, project.css, project.js);
-
-      container.innerHTML = `
+      <section id="view-editor" class="view">
         <div class="detail-topbar">
           <div class="detail-meta">
-            <div style="display:flex;align-items:center;gap:0.65rem;flex-wrap:wrap;">
-              <button class="btn btn-sm" onclick="navigateTo('explore')">← Zurück</button>
-              <h1>${escapeHtml(project.title)}</h1>
-              ${getVisibilityBadge(project.visibility)}
-            </div>
-            <p style="color: var(--text-secondary); margin-top:0.35rem;">${escapeHtml(project.description)}</p>
-            <div style="font-size:0.82rem;color:var(--text-muted);margin-top:0.25rem;">
-              Erstellt von <strong style="color:var(--text-primary);">${escapeHtml(project.author)}</strong> · Kategorie: ${escapeHtml(project.category)}
-            </div>
+            <h1 id="editor-heading">Neues Projekt erstellen</h1>
+            <p style="color: var(--text-secondary); font-size: 0.9rem;">Lade eine komplette HTML-Datei (inkl. CSS &amp; JS) oder einzelne Dateien hoch, oder schreibe deinen Code direkt.</p>
           </div>
-
-          <div style="display:flex;gap:0.6rem;align-items:center;flex-wrap:wrap;">
-            <button class="like-btn ${isLiked ? 'liked' : ''}" style="padding:0.5rem 0.95rem;font-size:0.9rem;" onclick="toggleLike('${project.id}')">
-              <svg width="16" height="16" viewBox="0 0 24 24" fill="${isLiked ? 'currentColor' : 'none'}" stroke="currentColor" stroke-width="2.2">
-                <path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"></path>
-              </svg>
-              <span>${(project.likes || []).length} Likes</span>
-            </button>
-            ${project.visibility === 'public' ? `<button class="btn btn-success" onclick="openShareModal('${project.id}')">Teilen / Exportieren</button>` : ''}
-            ${isOwner ? `<button class="btn btn-primary" onclick="openEditEditor('${project.id}')">Projekt bearbeiten</button>` : ''}
-            ${project.visibility === 'restricted' ? `<button class="btn btn-sm" onclick="simulateRestrictedAccess('${project.id}')">Zugriffsschutz testen</button>` : ''}
-          </div>
+          <button class="btn" onclick="navigateTo('explore')">Abbrechen</button>
         </div>
 
-        <div class="sandbox-container">
-          <div class="sandbox-toolbar">
-            <div class="window-dots">
-              <span class="dot dot-r"></span>
-              <span class="dot dot-y"></span>
-              <span class="dot dot-g"></span>
-              <span style="margin-left:0.5rem;font-size:0.84rem;color:var(--text-secondary);">Live-Ausführung</span>
+        <div id="moderation-alert" class="moderation-banner" style="margin-bottom: 1.25rem;"></div>
+
+        <div class="editor-layout">
+          <div class="panel">
+            <div class="form-row">
+              <div class="form-group">
+                <label for="proj-title">Projekttitel *</label>
+                <input type="text" id="proj-title" placeholder="z. B. Neon Space Dodger" maxlength="60" />
+              </div>
+              <div class="form-group">
+                <label for="proj-category">Kategorie</label>
+                <select id="proj-category">
+                  <option value="Website">Website</option>
+                  <option value="Game">Game</option>
+                  <option value="Tool">Tool &amp; UI</option>
+                </select>
+              </div>
             </div>
-            <div style="display:flex;align-items:center;gap:0.6rem;">
-              <span class="sandbox-badge">Isolierte Sandbox aktiv</span>
-              <button class="btn btn-sm" onclick="reloadDetailSandbox('${project.id}')">Neu starten</button>
+
+            <div class="form-group">
+              <label for="proj-desc">Kurzbeschreibung *</label>
+              <input type="text" id="proj-desc" placeholder="Worum geht es in deinem Projekt? Wie steuert man es?" maxlength="180" />
+            </div>
+
+            <div class="form-row">
+              <div class="form-group">
+                <label for="proj-visibility">Sichtbarkeit beim Veröffentlichen</label>
+                <select id="proj-visibility" onchange="toggleRestrictedField()">
+                  <option value="public">Öffentlich (Für alle sichtbar)</option>
+                  <option value="restricted">Eingeschränkt (Nur bestimmte E-Mails)</option>
+                  <option value="private">Privat (Nur für mich)</option>
+                </select>
+              </div>
+              <div class="form-group">
+                <label for="proj-tags">Tags (kommagetrennt)</label>
+                <input type="text" id="proj-tags" placeholder="html, canvas, game, css" />
+              </div>
+            </div>
+
+            <div class="form-group" id="restricted-users-group" style="display: none;">
+              <label for="proj-allowed">Berechtigte E-Mail-Adressen (kommagetrennt)</label>
+              <input type="text" id="proj-allowed" placeholder="z. B. freund@beispiel.de, team@beispiel.de" />
+              <small style="color: var(--text-muted); font-size: 0.78rem;">Nur du und die hier eingetragenen E-Mail-Adressen können dieses Projekt öffnen.</small>
+            </div>
+
+            <div class="form-group">
+              <label for="file-upload-input">Dateien hochladen (.html, .htm, .css, .js, .txt, .json)</label>
+              <label for="file-upload-input" class="file-dropzone" id="file-dropzone">
+                <strong>Hier klicken zum Auswählen</strong> oder Datei hierher ziehen<br/>
+                <span style="font-size:0.78rem;color:var(--text-muted);">Komplette HTML-Dateien werden automatisch in HTML, CSS und JS aufgeteilt!</span>
+              </label>
+              <input type="file" id="file-upload-input" accept=".html,.htm,.css,.js,.txt,.json,text/html,text/css,text/javascript,application/javascript" multiple style="position:absolute;width:1px;height:1px;opacity:0;overflow:hidden;" onchange="handleFileUpload(event)" />
+              <div class="uploaded-files-status" id="uploaded-files-status"></div>
+            </div>
+
+            <div>
+              <div class="code-tabs" style="border: 1px solid var(--border); border-bottom: none; border-radius: var(--radius-sm) var(--radius-sm) 0 0;">
+                <button type="button" class="code-tab active" data-lang="html" onclick="switchEditorTab('html')">index.html</button>
+                <button type="button" class="code-tab" data-lang="css" onclick="switchEditorTab('css')">style.css</button>
+                <button type="button" class="code-tab" data-lang="js" onclick="switchEditorTab('js')">script.js</button>
+              </div>
+              <textarea id="code-editor-area" class="code-input" style="border-top-left-radius: 0; border-top-right-radius: 0;" spellcheck="false" oninput="syncEditorBuffer()"></textarea>
+            </div>
+
+            <div style="display: flex; gap: 0.75rem; justify-content: flex-end; flex-wrap: wrap;">
+              <button type="button" class="btn" onclick="updateEditorPreview()">
+                <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polygon points="5 3 19 12 5 21 5 3"/></svg>
+                Vorschau aktualisieren
+              </button>
+              <button type="button" class="btn btn-primary" onclick="publishProject()">
+                <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M22 2L11 13"/><polygon points="22 2 15 22 11 13 2 9 22 2"/></svg>
+                Prüfen &amp; Veröffentlichen
+              </button>
             </div>
           </div>
-          <div class="sandbox-frame-wrap">
-            <iframe id="detail-sandbox-frame" sandbox="allow-scripts" srcdoc="${escapeHtml(srcdoc)}" title="Live Sandbox"></iframe>
+
+          <div class="panel" style="padding: 0; overflow: hidden;">
+            <div class="sandbox-toolbar">
+              <div class="window-dots">
+                <span class="dot dot-r"></span>
+                <span class="dot dot-y"></span>
+                <span class="dot dot-g"></span>
+                <span style="margin-left: 0.5rem; font-size: 0.82rem; color: var(--text-secondary);">Live-Vorschau (Isolierte Sandbox)</span>
+              </div>
+              <span class="sandbox-badge">sandbox="allow-scripts"</span>
+            </div>
+            <div class="sandbox-frame-wrap" style="height: 100%; min-height: 520px;">
+              <iframe id="editor-preview-frame" sandbox="allow-scripts" title="Editor Live-Vorschau"></iframe>
+            </div>
           </div>
         </div>
+      </section>
 
-        <div class="code-inspector">
-          <div class="code-tabs">
-            <button class="code-tab active" onclick="switchInspectorTab(this, 'html', '${project.id}')">index.html</button>
-            <button class="code-tab" onclick="switchInspectorTab(this, 'css', '${project.id}')">style.css</button>
-            <button class="code-tab" onclick="switchInspectorTab(this, 'js', '${project.id}')">script.js</button>
+      <section id="view-library" class="view">
+        <div class="detail-topbar">
+          <div class="detail-meta">
+            <h1>Meine Bibliothek</h1>
+            <p style="color: var(--text-secondary); font-size: 0.9rem;">Verwalte deine veröffentlichten, eingeschränkten und privaten Projekte.</p>
           </div>
-          <div class="code-readonly" id="inspector-code-box">${escapeHtml(project.html || '<!-- Kein HTML-Code -->')}</div>
+          <button class="btn btn-primary" onclick="openCreateEditor()">+ Neues Projekt</button>
         </div>
-      `;
-    }
 
-    function reloadDetailSandbox(projectId) {
-      const p = projects.find(x => x.id === projectId);
-      const frame = document.getElementById('detail-sandbox-frame');
-      if (p && frame) {
-        frame.srcdoc = buildSandboxSrcdoc(p.html, p.css, p.js);
-        showToast('Sandbox neu gestartet.');
-      }
-    }
+        <div id="library-container" class="library-list"></div>
+      </section>
+    </main>
 
-    function switchInspectorTab(btn, lang, projectId) {
-      const p = projects.find(x => x.id === projectId);
-      if (!p) return;
-      btn.parentElement.querySelectorAll('.code-tab').forEach(t => t.classList.remove('active'));
-      btn.classList.add('active');
-      const box = document.getElementById('inspector-code-box');
-      const content = p[lang] || `// Kein ${lang.toUpperCase()}-Code vorhanden`;
-      box.textContent = content;
-    }
+    <div class="modal-backdrop" id="auth-modal">
+      <div class="modal-box">
+        <div class="modal-header">
+          <h2 id="auth-modal-title" style="font-size: 1.2rem;">Bei CodeHub anmelden</h2>
+          <button class="btn btn-sm" onclick="closeAuthModal()">✕</button>
+        </div>
+        <p style="font-size: 0.85rem; color: var(--text-secondary);">
+          Melde dich mit E-Mail und Passwort über Supabase an, damit deine veröffentlichten Projekte in der Cloud gespeichert und für alle sichtbar werden.
+        </p>
 
-    function simulateRestrictedAccess(projectId) {
-      currentUser = null;
-      saveUser();
-      openProjectDetail(projectId);
-    }
+        <div class="form-group">
+          <label for="auth-email">E-Mail-Adresse</label>
+          <input type="email" id="auth-email" placeholder="name@beispiel.de" />
+        </div>
+        <div class="form-group">
+          <label for="auth-password">Passwort (mind. 6 Zeichen)</label>
+          <input type="password" id="auth-password" placeholder="••••••••" />
+        </div>
 
-    // ==========================================
-    // 7. ROBUST FILE UPLOAD & HTML SPLITTER
-    // ==========================================
-    function parseUploadedHtmlFile(rawHtml, fileName) {
-      try {
-        const parser = new DOMParser();
-        const doc = parser.parseFromString(rawHtml, 'text/html');
+        <div style="display:flex; gap:0.6rem;">
+          <button class="btn btn-primary" style="flex:1;" onclick="submitAuth('login')">Anmelden</button>
+          <button class="btn" style="flex:1;" onclick="submitAuth('signup')">Konto erstellen</button>
+        </div>
+      </div>
+    </div>
 
-        // Extract title if project title is currently empty
-        const parsedTitle = doc.querySelector('title')?.textContent?.trim();
-        const titleInput = document.getElementById('proj-title');
-        if (titleInput && !titleInput.value.trim()) {
-          titleInput.value = parsedTitle || fileName.replace(/\.(html?|txt)$/i, '');
+    <div class="modal-backdrop" id="share-modal">
+      <div class="modal-box">
+        <div class="modal-header">
+          <h2 style="font-size: 1.15rem;">Projekt teilen &amp; übertragen</h2>
+          <button class="btn btn-sm" onclick="closeShareModal()">✕</button>
+        </div>
+        <p style="font-size: 0.85rem; color: var(--text-secondary);">
+          Kopiere diesen <strong>CodeHub-Share-String</strong> oder lade das Projekt direkt als eigenständige HTML-Datei herunter.
+        </p>
+        <div class="share-code-box" id="share-code-output"></div>
+        <div style="display:flex; gap:0.6rem; justify-content:flex-end; flex-wrap:wrap;">
+          <button type="button" class="btn" id="download-html-btn">Als .html herunterladen</button>
+          <button type="button" class="btn btn-primary" onclick="copyShareCode()">Share-Code kopieren</button>
+        </div>
+      </div>
+    </div>
+
+    <div class="modal-backdrop" id="import-modal">
+      <div class="modal-box">
+        <div class="modal-header">
+          <h2 style="font-size: 1.15rem;">Geteiltes Projekt importieren</h2>
+          <button class="btn btn-sm" onclick="closeImportModal()">✕</button>
+        </div>
+        <p style="font-size: 0.85rem; color: var(--text-secondary);">
+          Füge hier einen CodeHub-Share-Code ein, um ein geteiltes Projekt in deine Übersicht zu laden:
+        </p>
+        <textarea id="import-code-input" rows="4" placeholder="CODEHUB_V1:..." style="font-family:var(--font-mono);font-size:0.8rem;"></textarea>
+        <div style="display:flex; gap:0.6rem; justify-content:flex-end;">
+          <button type="button" class="btn" onclick="closeImportModal()">Abbrechen</button>
+          <button type="button" class="btn btn-primary" onclick="importSharedProject()">Importieren &amp; Öffnen</button>
+        </div>
+      </div>
+    </div>
+
+    <div class="toast-container" id="toast-container"></div>
+
+    <script>
+      const STORAGE_KEY_LIKES = 'codehub_likes_v1';
+
+      const DEFAULT_PROJECTS = [
+        {
+          id: 'proj-neon-dodger',
+          ownerId: null,
+          title: 'Neon Astro Dodger',
+          description: 'Weiche den herabstürzenden Asteroiden aus! Steuerung mit Pfeiltasten oder Touch/Klick links & rechts.',
+          category: 'Game',
+          tags: ['canvas', 'game', 'arcade'],
+          author: 'alex_dev',
+          visibility: 'public',
+          allowedUsers: [],
+          likes: ['mia_codes', 'guest_coder', 'dev_lukas', 'sarah_js'],
+          createdAt: Date.now() - 86400000 * 3,
+          html: `<div id="hud">Punkte: <span id="score">0</span></div>\n<canvas id="c"></canvas>\n<div id="msg">Klicke oder nutze ◀ ▶ zum Ausweichen</div>`,
+          css: `body{margin:0;background:#070913;color:#38bdf8;font-family:monospace;overflow:hidden;display:flex;flex-direction:column;align-items:center;justify-content:center;height:100vh}canvas{border:1px solid #1e293b;background:#0b1021;box-shadow:0 0 25px rgba(56,189,248,.18);max-width:95vw;max-height:75vh}#hud{font-size:18px;margin-bottom:8px;font-weight:bold}#msg{font-size:12px;color:#94a3b8;margin-top:8px}`,
+          js: `const c=document.getElementById('c'),ctx=c.getContext('2d');c.width=360;c.height=420;let px=165,score=0,over=false,obs=[];function spawn(){obs.push({x:Math.random()*330,y:-20,s:18+Math.random()*16,v:2.6+score*0.04})}setInterval(()=>{if(!over)spawn()},650);window.addEventListener('keydown',e=>{if(e.key==='ArrowLeft')px=Math.max(10,px-28);if(e.key==='ArrowRight')px=Math.min(320,px+28);if(over&&e.key===' ')reset()});c.addEventListener('pointerdown',e=>{if(over){reset();return}const r=c.getBoundingClientRect();px+=(e.clientX-r.left<r.width/2?-32:32);px=Math.max(10,Math.min(320,px))});function reset(){obs=[];score=0;over=false;document.getElementById('score').textContent=0;loop()}function loop(){if(over)return;ctx.clearRect(0,0,360,420);ctx.fillStyle='#38bdf8';ctx.fillRect(px,380,30,14);ctx.fillStyle='#f43f5e';for(let o of obs){o.y+=o.v;ctx.fillRect(o.x,o.y,o.s,o.s);if(o.x<px+30&&o.x+o.s>px&&o.y<394&&o.y+o.s>380){over=true;ctx.fillStyle='#fff';ctx.font='18px monospace';ctx.fillText('GAME OVER - Klick Neustart',45,210);return}if(o.y>420&&!o.p){o.p=true;score++;document.getElementById('score').textContent=score}}requestAnimationFrame(loop)}loop();`
+        },
+        {
+          id: 'proj-cyber-clock',
+          ownerId: null,
+          title: 'Cyberpunk Matrix Clock & Stats',
+          description: 'Futuristische Echtzeit-Uhr mit animiertem Puls-Ring und interaktivem Farbwechsel per Klick.',
+          category: 'Website',
+          tags: ['css', 'ui', 'clock'],
+          author: 'mia_codes',
+          visibility: 'public',
+          allowedUsers: [],
+          likes: ['alex_dev', 'guest_coder', 'nina_ui'],
+          createdAt: Date.now() - 86400000 * 2,
+          html: `<div class="card" id="box">\n  <div class="label">SYSTEM ZEIT // LIVE</div>\n  <div class="time" id="clock">00:00:00</div>\n  <div class="date" id="date">Lade Datum...</div>\n  <button id="themeBtn">Akzentfarbe wechseln</button>\n</div>`,
+          css: `body{margin:0;height:100vh;display:flex;align-items:center;justify-content:center;background:#090d16;font-family:monospace;color:#e2e8f0}.card{padding:2rem 2.5rem;border-radius:16px;background:#111827;border:1px solid #1f2937;text-align:center;box-shadow:0 0 35px rgba(16,185,129,.2);transition:.3s}.label{font-size:.75rem;letter-spacing:.15em;color:#10b981;margin-bottom:.5rem}.time{font-size:2.6rem;font-weight:700;letter-spacing:.05em}.date{font-size:.85rem;color:#94a3b8;margin:.5rem 0 1.2rem}button{background:#10b981;color:#042f2e;border:none;padding:.55rem 1.1rem;border-radius:8px;font-weight:700;cursor:pointer}`,
+          js: `const colors=['#10b981','#06b6d4','#f59e0b','#ec4899'];let idx=0;function tick(){const n=new Date();document.getElementById('clock').textContent=n.toLocaleTimeString('de-DE');document.getElementById('date').textContent=n.toLocaleDateString('de-DE',{weekday:'long',day:'2-digit',month:'long'})}setInterval(tick,1000);tick();document.getElementById('themeBtn').onclick=()=>{idx=(idx+1)%colors.length;const c=colors[idx];document.querySelector('.label').style.color=c;document.getElementById('themeBtn').style.background=c;document.getElementById('box').style.boxShadow='0 0 35px '+c+'44'};`
+        },
+        {
+          id: 'proj-json-formatter',
+          ownerId: null,
+          title: 'Live Passwort- & Entropie-Generator',
+          description: 'Kompaktes Entwickler-Tool zur Generierung sicherer Passwörter mit Stärke-Anzeige und Kopierfunktion.',
+          category: 'Tool',
+          tags: ['tool', 'security', 'js'],
+          author: 'alex_dev',
+          visibility: 'public',
+          allowedUsers: [],
+          likes: ['mia_codes'],
+          createdAt: Date.now() - 86400000 * 1,
+          html: `<div class="wrap">\n  <h3>KeyGen Studio</h3>\n  <div class="out" id="pw">Klicke auf Generieren</div>\n  <label>Länge: <span id="lenVal">16</span></label>\n  <input type="range" id="len" min="8" max="32" value="16">\n  <button id="gen">Neues Passwort</button>\n</div>`,
+          css: `body{margin:0;height:100vh;display:flex;align-items:center;justify-content:center;background:#0a0f1c;color:#f8fafc;font-family:sans-serif}.wrap{width:300px;background:#131b2e;padding:1.4rem;border-radius:14px;border:1px solid #26324d;display:flex;flex-direction:column;gap:.75rem}h3{margin:0;color:#60a5fa}.out{background:#070b14;padding:.75rem;border-radius:8px;font-family:monospace;font-size:.95rem;word-break:break-all;border:1px solid #1e293b;color:#34d399}button{background:#3b82f6;color:#fff;border:none;padding:.65rem;border-radius:8px;font-weight:600;cursor:pointer}`,
+          js: `const chars='ABCDEFGHJKLMNPQRSTUVWXYZabcdefghijkmnopqrstuvwxyz23456789!@#$%&*';const len=document.getElementById('len'),val=document.getElementById('lenVal'),out=document.getElementById('pw');function make(){const l=+len.value;val.textContent=l;let s='';for(let i=0;i<l;i++)s+=chars[Math.floor(Math.random()*chars.length)];out.textContent=s}len.oninput=make;document.getElementById('gen').onclick=make;make();`
         }
+      ];
 
-        // Extract inline <style> blocks
-        const styleTags = Array.from(doc.querySelectorAll('style'));
-        const extractedCss = styleTags.map(s => s.textContent.trim()).filter(Boolean).join('\n\n');
+      let cloudProjects = [];
+      let projects = [...DEFAULT_PROJECTS];
+      let currentUser = null;
+      let editingProjectId = null;
+      let activeEditorLang = 'html';
+      let editorBuffer = { html: '', css: '', js: '' };
+      let syncInitialized = false;
 
-        // Extract inline <script> blocks (keep external src scripts inside HTML)
-        const inlineScripts = Array.from(doc.querySelectorAll('script:not([src])'));
-        const extractedJs = inlineScripts.map(s => s.textContent.trim()).filter(Boolean).join('\n\n');
-
-        // If external scripts or full head dependencies exist, keep full document intact
-        const hasExternalDeps = doc.querySelector('script[src], link[rel="stylesheet"]');
-        if (hasExternalDeps) {
-          editorBuffer.html = rawHtml;
-          if (!editorBuffer.css) editorBuffer.css = '';
-          if (!editorBuffer.js) editorBuffer.js = '';
-        } else {
-          styleTags.forEach(s => s.remove());
-          inlineScripts.forEach(s => s.remove());
-          editorBuffer.html = doc.body ? doc.body.innerHTML.trim() : rawHtml;
-          if (extractedCss) editorBuffer.css = extractedCss;
-          if (extractedJs) editorBuffer.js = extractedJs;
+      function getLocalLikesMap() {
+        try {
+          return JSON.parse(localStorage.getItem(STORAGE_KEY_LIKES)) || {};
+        } catch (e) {
+          return {};
         }
-      } catch (e) {
-        editorBuffer.html = rawHtml;
-      }
-    }
-
-    function processUploadedFiles(fileList) {
-      const files = Array.from(fileList || []);
-      if (!files.length) {
-        showToast('Keine Datei ausgewählt.', 'error');
-        return;
       }
 
-      const statusArea = document.getElementById('uploaded-files-status');
-      statusArea.innerHTML = '';
+      function saveLocalLikesMap(map) {
+        try {
+          localStorage.setItem(STORAGE_KEY_LIKES, JSON.stringify(map));
+        } catch (e) {}
+      }
 
-      files.forEach(file => {
-        const reader = new FileReader();
+      function rebuildProjectList() {
+        const likesMap = getLocalLikesMap();
+        const combined = [...cloudProjects, ...DEFAULT_PROJECTS];
+        projects = combined.map(p => ({
+          ...p,
+          likes: Array.isArray(likesMap[p.id]) ? likesMap[p.id] : (p.likes || [])
+        }));
+      }
 
-        reader.onerror = () => {
-          showToast(`Fehler beim Lesen der Datei "${file.name}".`, 'error');
+      function mapRowToProject(row) {
+        return {
+          id: row.id,
+          ownerId: row.owner_id,
+          title: row.title,
+          description: row.description,
+          category: row.category || 'Website',
+          tags: Array.isArray(row.tags) ? row.tags : [],
+          author: row.author || 'community',
+          visibility: row.visibility || 'public',
+          allowedUsers: Array.isArray(row.allowed_users) ? row.allowed_users : [],
+          likes: [],
+          createdAt: row.created_at ? new Date(row.created_at).getTime() : Date.now(),
+          html: row.html || '',
+          css: row.css || '',
+          js: row.js || ''
         };
-
-        reader.onload = (e) => {
-          const text = String(e.target.result || '');
-          const name = file.name.toLowerCase();
-
-          if (name.endsWith('.css')) {
-            editorBuffer.css = text;
-            switchEditorTab('css');
-          } else if (name.endsWith('.js')) {
-            editorBuffer.js = text;
-            switchEditorTab('js');
-          } else {
-            // Treat .html, .htm, .txt, or any other text file as HTML/code
-            parseUploadedHtmlFile(text, file.name);
-            switchEditorTab('html');
-          }
-
-          const chip = document.createElement('span');
-          chip.className = 'file-chip';
-          chip.textContent = `✓ ${file.name} (${Math.max(1, Math.round(file.size / 1024))} KB)`;
-          statusArea.appendChild(chip);
-
-          updateEditorPreview();
-          showToast(`Datei "${file.name}" erfolgreich geladen!`, 'success');
-        };
-
-        reader.readAsText(file, 'UTF-8');
-      });
-    }
-
-    function handleFileUpload(event) {
-      processUploadedFiles(event.target.files);
-      event.target.value = '';
-    }
-
-    // Setup Drag & Drop on dropzone
-    const dropzoneEl = document.getElementById('file-dropzone');
-    if (dropzoneEl) {
-      ['dragenter', 'dragover'].forEach(evtName => {
-        dropzoneEl.addEventListener(evtName, (e) => {
-          e.preventDefault();
-          e.stopPropagation();
-          dropzoneEl.classList.add('dragover');
-        });
-      });
-      ['dragleave', 'drop'].forEach(evtName => {
-        dropzoneEl.addEventListener(evtName, (e) => {
-          e.preventDefault();
-          e.stopPropagation();
-          dropzoneEl.classList.remove('dragover');
-        });
-      });
-      dropzoneEl.addEventListener('drop', (e) => {
-        if (e.dataTransfer && e.dataTransfer.files) {
-          processUploadedFiles(e.dataTransfer.files);
-        }
-      });
-    }
-
-    // ==========================================
-    // 8. CREATE / EDIT EDITOR & MODERATION
-    // ==========================================
-    function openCreateEditor() {
-      editingProjectId = null;
-      document.getElementById('editor-heading').textContent = 'Neues Projekt erstellen';
-      document.getElementById('proj-title').value = '';
-      document.getElementById('proj-desc').value = '';
-      document.getElementById('proj-category').value = 'Website';
-      document.getElementById('proj-visibility').value = 'public';
-      document.getElementById('proj-tags').value = 'html, css, js';
-      document.getElementById('proj-allowed').value = '';
-      document.getElementById('uploaded-files-status').innerHTML = '';
-      toggleRestrictedField();
-
-      editorBuffer = {
-        html: `<div class="hero">\n  <h1>Hallo CodeHub!</h1>\n  <p>Bearbeite diesen Code oder lade eigene Dateien hoch.</p>\n  <button id="btn">Klick mich</button>\n</div>`,
-        css: `body {\n  margin: 0;\n  height: 100vh;\n  display: flex;\n  align-items: center;\n  justify-content: center;\n  background: #0f172a;\n  color: #f8fafc;\n  font-family: sans-serif;\n  text-align: center;\n}\nbutton {\n  background: #3b82f6;\n  color: white;\n  border: none;\n  padding: 10px 18px;\n  border-radius: 8px;\n  cursor: pointer;\n  font-weight: bold;\n}`,
-        js: `let count = 0;\ndocument.getElementById('btn').addEventListener('click', () => {\n  count++;\n  document.getElementById('btn').textContent = 'Geklickt: ' + count + 'x';\n});`
-      };
-
-      hideModerationBanner();
-      switchEditorTab('html');
-      updateEditorPreview();
-      navigateTo('editor');
-    }
-
-    function openEditEditor(projectId) {
-      const p = projects.find(x => x.id === projectId);
-      if (!p || !currentUser || p.author.toLowerCase() !== currentUser.username.toLowerCase()) return;
-
-      editingProjectId = p.id;
-      document.getElementById('editor-heading').textContent = `Projekt bearbeiten: ${p.title}`;
-      document.getElementById('proj-title').value = p.title;
-      document.getElementById('proj-desc').value = p.description;
-      document.getElementById('proj-category').value = p.category;
-      document.getElementById('proj-visibility').value = p.visibility;
-      document.getElementById('proj-tags').value = (p.tags || []).join(', ');
-      document.getElementById('proj-allowed').value = (p.allowedUsers || []).join(', ');
-      document.getElementById('uploaded-files-status').innerHTML = '';
-      toggleRestrictedField();
-
-      editorBuffer = {
-        html: p.html || '',
-        css: p.css || '',
-        js: p.js || ''
-      };
-
-      hideModerationBanner();
-      switchEditorTab('html');
-      updateEditorPreview();
-      navigateTo('editor');
-    }
-
-    function toggleRestrictedField() {
-      const vis = document.getElementById('proj-visibility').value;
-      document.getElementById('restricted-users-group').style.display = vis === 'restricted' ? 'flex' : 'none';
-    }
-
-    function switchEditorTab(lang) {
-      activeEditorLang = lang;
-      document.querySelectorAll('#view-editor .code-tab').forEach(t => {
-        t.classList.toggle('active', t.dataset.lang === lang);
-      });
-      document.getElementById('code-editor-area').value = editorBuffer[lang];
-    }
-
-    function syncEditorBuffer() {
-      editorBuffer[activeEditorLang] = document.getElementById('code-editor-area').value;
-    }
-
-    function updateEditorPreview() {
-      syncEditorBuffer();
-      const frame = document.getElementById('editor-preview-frame');
-      frame.srcdoc = buildSandboxSrcdoc(editorBuffer.html, editorBuffer.css, editorBuffer.js);
-    }
-
-    function showModerationBanner(message, isError) {
-      const el = document.getElementById('moderation-alert');
-      el.className = `moderation-banner ${isError ? 'error' : 'success'}`;
-      el.innerHTML = `<strong>${isError ? 'Abgelehnt:' : 'Geprüft:'}</strong> <span>${escapeHtml(message)}</span>`;
-    }
-
-    function hideModerationBanner() {
-      const el = document.getElementById('moderation-alert');
-      el.className = 'moderation-banner';
-      el.innerHTML = '';
-    }
-
-    function publishProject() {
-      if (!currentUser) {
-        openAuthModal();
-        return;
-      }
-      syncEditorBuffer();
-
-      const title = document.getElementById('proj-title').value.trim();
-      const desc = document.getElementById('proj-desc').value.trim();
-      const category = document.getElementById('proj-category').value;
-      const visibility = document.getElementById('proj-visibility').value;
-      const tags = document.getElementById('proj-tags').value
-        .split(',')
-        .map(t => t.trim().replace(/^#/, ''))
-        .filter(Boolean);
-      const allowedUsers = document.getElementById('proj-allowed').value
-        .split(',')
-        .map(u => u.trim())
-        .filter(Boolean);
-
-      if (!title || !desc) {
-        showModerationBanner('Bitte gib einen Projekttitel und eine Kurzbeschreibung an.', true);
-        return;
       }
 
-      const check = runAutomaticContentModeration(
-        title,
-        desc,
-        editorBuffer.html,
-        editorBuffer.css,
-        editorBuffer.js
-      );
-
-      if (!check.approved) {
-        showModerationBanner(check.reason, true);
-        showToast('Veröffentlichung durch Inhaltsprüfung abgelehnt.', 'error');
-        return;
+      function setUserFromSession(session) {
+        const u = session?.user;
+        currentUser = u
+          ? {
+              id: u.id,
+              email: u.email || '',
+              username: (u.email || 'user').split('@')[0]
+            }
+          : null;
+        renderAuthArea();
       }
 
-      if (editingProjectId) {
-        const idx = projects.findIndex(p => p.id === editingProjectId);
-        if (idx !== -1) {
-          projects[idx] = {
-            ...projects[idx],
-            title,
-            description: desc,
-            category,
-            visibility,
-            tags,
-            allowedUsers,
-            html: editorBuffer.html,
-            css: editorBuffer.css,
-            js: editorBuffer.js
-          };
-          saveProjects();
-          showToast('Projekt erfolgreich aktualisiert!', 'success');
-          openProjectDetail(editingProjectId);
+      async function fetchProjectsFromCloud(showNotice = false) {
+        if (!window.sb) return;
+        const { data, error } = await window.sb
+          .from('projects')
+          .select('*')
+          .order('created_at', { ascending: false });
+
+        if (error) {
+          showToast('Supabase-Ladefehler: ' + error.message, 'error');
           return;
         }
+
+        cloudProjects = (data || []).map(mapRowToProject);
+        rebuildProjectList();
+        renderExplore();
+        if (document.getElementById('view-library').classList.contains('active')) {
+          renderLibrary();
+        }
+        if (showNotice) {
+          showToast(cloudProjects.length + ' Cloud-Projekt(e) geladen.', 'success');
+        }
       }
 
-      const newProj = {
-        id: 'proj-' + Date.now(),
-        title,
-        description: desc,
-        category,
-        tags,
-        author: currentUser.username,
-        visibility,
-        allowedUsers,
-        likes: [],
-        createdAt: Date.now(),
-        html: editorBuffer.html,
-        css: editorBuffer.css,
-        js: editorBuffer.js
+      window.initSupabaseSync = async function () {
+        if (!window.sb || syncInitialized) return;
+        syncInitialized = true;
+
+        window.sb.auth.onAuthStateChange((_event, session) => {
+          setUserFromSession(session);
+          fetchProjectsFromCloud(false);
+        });
+
+        const { data } = await window.sb.auth.getSession();
+        setUserFromSession(data?.session || null);
+        await fetchProjectsFromCloud(false);
       };
 
-      projects.unshift(newProj);
-      saveProjects();
-      showToast(
-        visibility === 'public'
-          ? 'Inhaltsprüfung bestanden! Projekt ist jetzt öffentlich für alle sichtbar.'
-          : 'Inhaltsprüfung bestanden! Projekt wurde gespeichert.',
-        'success'
-      );
-      openProjectDetail(newProj.id);
-    }
-
-    // ==========================================
-    // 9. SHARE & IMPORT ACROSS DEVICES
-    // ==========================================
-    function openShareModal(projectId) {
-      const p = projects.find(x => x.id === projectId);
-      if (!p) return;
-
-      const payload = {
-        title: p.title,
-        description: p.description,
-        category: p.category,
-        tags: p.tags,
-        author: p.author,
-        html: p.html,
-        css: p.css,
-        js: p.js
-      };
-
-      const encoded = 'CODEHUB_V1:' + btoa(unescape(encodeURIComponent(JSON.stringify(payload))));
-      document.getElementById('share-code-output').textContent = encoded;
-
-      const dlBtn = document.getElementById('download-html-btn');
-      dlBtn.onclick = () => {
-        const fullHtml = buildSandboxSrcdoc(p.html, p.css, p.js);
-        const blob = new Blob([fullHtml], { type: 'text/html;charset=utf-8' });
-        const url = URL.createObjectURL(blob);
-        const a = document.createElement('a');
-        a.href = url;
-        a.download = `${p.title.toLowerCase().replace(/[^a-z0-9]+/g, '-') || 'codehub-projekt'}.html`;
-        a.click();
-        URL.revokeObjectURL(url);
-      };
-
-      document.getElementById('share-modal').classList.add('open');
-    }
-
-    function closeShareModal() {
-      document.getElementById('share-modal').classList.remove('open');
-    }
-
-    function copyShareCode() {
-      const text = document.getElementById('share-code-output').textContent;
-      const temp = document.createElement('textarea');
-      temp.value = text;
-      document.body.appendChild(temp);
-      temp.select();
-      document.execCommand('copy');
-      document.body.removeChild(temp);
-      showToast('Share-Code in die Zwischenablage kopiert!', 'success');
-    }
-
-    function openImportModal() {
-      document.getElementById('import-code-input').value = '';
-      document.getElementById('import-modal').classList.add('open');
-    }
-
-    function closeImportModal() {
-      document.getElementById('import-modal').classList.remove('open');
-    }
-
-    function importSharedProject() {
-      const raw = document.getElementById('import-code-input').value.trim();
-      if (!raw.startsWith('CODEHUB_V1:')) {
-        showToast('Ungültiger CodeHub-Share-Code.', 'error');
-        return;
+      function isProjectOwner(project, user) {
+        if (!project || !user) return false;
+        return Boolean(project.ownerId && user.id && project.ownerId === user.id);
       }
 
-      try {
-        const jsonStr = decodeURIComponent(escape(atob(raw.replace('CODEHUB_V1:', ''))));
-        const data = JSON.parse(jsonStr);
+      function canUserViewProject(project, user) {
+        if (!project) return false;
+        if (project.visibility === 'public') return true;
+        if (!user) return false;
+        if (isProjectOwner(project, user)) return true;
+        if (project.visibility === 'restricted') {
+          const email = (user.email || '').toLowerCase();
+          return (project.allowedUsers || []).some(u => u.trim().toLowerCase() === email);
+        }
+        return false;
+      }
+
+      function buildSandboxSrcdoc(html, css, js) {
+        const trimmedHtml = (html || '').trim();
+        const isFullDocument = /^<!doctype/i.test(trimmedHtml) || /<html[\s>]/i.test(trimmedHtml);
+
+        if (isFullDocument) {
+          let doc = trimmedHtml;
+          if (css && css.trim()) {
+            const styleTag = '<style>\n' + css + '\n</style>';
+            doc = /<\/head>/i.test(doc)
+              ? doc.replace(/<\/head>/i, styleTag + '\n</head>')
+              : styleTag + '\n' + doc;
+          }
+          if (js && js.trim()) {
+            const scriptTag = '<script>\ntry {\n' + js + '\n} catch (err) { document.body.insertAdjacentHTML(\'beforeend\', \'<pre style="color:#f43f5e;background:#1a0b10;padding:8px;font-family:monospace;font-size:12px;">Runtime-Fehler: \' + err.message + \'</pre>\'); }\n<\/script>';
+            doc = /<\/body>/i.test(doc)
+              ? doc.replace(/<\/body>/i, scriptTag + '\n</body>')
+              : doc + '\n' + scriptTag;
+          }
+          return doc;
+        }
+
+        return '<!DOCTYPE html><html lang="de"><head><meta charset="UTF-8" /><meta name="viewport" content="width=device-width, initial-scale=1.0" /><style>' +
+          (css || '') +
+          '</style></head><body>' +
+          (html || '') +
+          '<script>try {' +
+          (js || '') +
+          '} catch (err) { document.body.insertAdjacentHTML(\'beforeend\', \'<pre style="color:#f43f5e;background:#1a0b10;padding:8px;font-family:monospace;font-size:12px;">Runtime-Fehler: \' + err.message + \'</pre>\'); }<\/script></body></html>';
+      }
+
+      function runAutomaticContentModeration(title, desc, html, css, js) {
+        const combinedText = (title + ' ' + desc + ' ' + html + ' ' + css + ' ' + js).toLowerCase();
+
+        const blockedTerms = [
+          { word: 'beleidigung', reason: 'Anstößige oder beleidigende Sprache erkannt.' },
+          { word: 'hassrede', reason: 'Hassrede oder diskriminierende Inhalte sind nicht erlaubt.' },
+          { word: 'malware', reason: 'Potenziell schädlicher Code-Begriff erkannt.' },
+          { word: 'phishing', reason: 'Phishing-Inhalte verstoßen gegen die Sicherheitsrichtlinien.' },
+          { word: 'nsfw', reason: 'Nicht jugendfreie (NSFW) Inhalte sind untersagt.' },
+          { word: 'casino-scam', reason: 'Betrügerische Inhalte wurden blockiert.' },
+          { word: 'window.top.location', reason: 'Unerlaubter Zugriff auf das übergeordnete Browserfenster (Sandbox-Ausbruch).' },
+          { word: 'document.cookie', reason: 'Unzulässiger Zugriff auf Cookies erkannt.' }
+        ];
+
+        for (const rule of blockedTerms) {
+          if (combinedText.includes(rule.word)) {
+            return {
+              approved: false,
+              reason: 'Automatische Inhaltsprüfung fehlgeschlagen: ' + rule.reason + ' (Auslöser: "' + rule.word + '"). Bitte überarbeite deinen Code oder Text.'
+            };
+          }
+        }
+
+        if (!html.trim() && !js.trim() && !css.trim()) {
+          return {
+            approved: false,
+            reason: 'Leeres Projekt: Bitte füge mindestens HTML-, CSS- oder JavaScript-Code hinzu.'
+          };
+        }
+
+        return { approved: true };
+      }
+
+      function escapeHtml(str) {
+        return String(str)
+          .replace(/&/g, '&amp;')
+          .replace(/</g, '&lt;')
+          .replace(/>/g, '&gt;')
+          .replace(/"/g, '&quot;');
+      }
+
+      function showToast(message, type = 'info') {
+        const container = document.getElementById('toast-container');
+        const el = document.createElement('div');
+        el.className = 'toast ' + type;
+        el.textContent = message;
+        container.appendChild(el);
+        setTimeout(() => el.remove(), 4200);
+      }
+
+      function renderAuthArea() {
+        const area = document.getElementById('auth-area');
+        if (currentUser) {
+          area.innerHTML =
+            '<div class="user-pill" title="' + escapeHtml(currentUser.email) + '">' +
+              '<span class="avatar">' + escapeHtml(currentUser.username[0].toUpperCase()) + '</span>' +
+              '<span>' + escapeHtml(currentUser.username) + '</span>' +
+            '</div>' +
+            '<button class="btn btn-sm" onclick="logout()">Abmelden</button>';
+        } else {
+          area.innerHTML =
+            '<button class="btn btn-primary btn-sm" onclick="openAuthModal()">Anmelden / Registrieren</button>';
+        }
+      }
+
+      function openAuthModal() {
+        document.getElementById('auth-modal').classList.add('open');
+        document.getElementById('auth-email').focus();
+      }
+
+      function closeAuthModal() {
+        document.getElementById('auth-modal').classList.remove('open');
+      }
+
+      async function submitAuth(mode) {
+        if (!window.sb) {
+          showToast('Supabase wird noch geladen – bitte kurz warten.', 'error');
+          return;
+        }
+        const email = document.getElementById('auth-email').value.trim();
+        const password = document.getElementById('auth-password').value;
+
+        if (!email || !password || password.length < 6) {
+          showToast('Bitte gültige E-Mail und Passwort (mind. 6 Zeichen) eingeben.', 'error');
+          return;
+        }
+
+        if (mode === 'signup') {
+          const { data, error } = await window.sb.auth.signUp({ email, password });
+          if (error) {
+            showToast('Registrierung fehlgeschlagen: ' + error.message, 'error');
+            return;
+          }
+          if (data?.session) {
+            setUserFromSession(data.session);
+            closeAuthModal();
+            showToast('Konto erstellt und angemeldet!', 'success');
+          } else {
+            closeAuthModal();
+            showToast('Konto angelegt! Bestätige ggf. den Link in deinem E-Mail-Postfach.', 'success');
+          }
+          return;
+        }
+
+        const { data, error } = await window.sb.auth.signInWithPassword({ email, password });
+        if (error) {
+          showToast('Anmeldung fehlgeschlagen: ' + error.message, 'error');
+          return;
+        }
+        setUserFromSession(data.session);
+        closeAuthModal();
+        showToast('Erfolgreich angemeldet!', 'success');
+        await fetchProjectsFromCloud(false);
+      }
+
+      async function logout() {
+        if (window.sb) {
+          await window.sb.auth.signOut();
+        }
+        currentUser = null;
+        renderAuthArea();
+        showToast('Abgemeldet – du siehst jetzt alle öffentlichen Projekte als Besucher.');
+        navigateTo('explore');
+      }
+
+      function navigateTo(viewName) {
+        document.querySelectorAll('.view').forEach(v => v.classList.remove('active'));
+        document.querySelectorAll('.nav-btn').forEach(b => b.classList.remove('active'));
+
+        document.getElementById('view-' + viewName).classList.add('active');
+        const navBtn = document.getElementById('nav-' + viewName);
+        if (navBtn) navBtn.classList.add('active');
+
+        if (viewName === 'explore') renderExplore();
+        if (viewName === 'library') renderLibrary();
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+      }
+
+      function handleCreateNav() {
+        if (!currentUser) {
+          showToast('Bitte melde dich mit E-Mail & Passwort an, um ein Projekt zu veröffentlichen.', 'error');
+          openAuthModal();
+          return;
+        }
+        openCreateEditor();
+      }
+
+      function handleLibraryNav() {
+        if (!currentUser) {
+          showToast('Bitte melde dich an, um deine persönliche Bibliothek zu öffnen.', 'error');
+          openAuthModal();
+          return;
+        }
+        navigateTo('library');
+      }
+
+      function getVisibilityBadge(vis) {
+        if (vis === 'public') return '<span class="visibility-badge vis-public">Öffentlich</span>';
+        if (vis === 'restricted') return '<span class="visibility-badge vis-restricted">Eingeschränkt</span>';
+        return '<span class="visibility-badge vis-private">Privat</span>';
+      }
+
+      function renderExplore() {
+        const grid = document.getElementById('explore-grid');
+        const query = document.getElementById('search-input').value.trim().toLowerCase();
+        const cat = document.getElementById('category-filter').value;
+        const sort = document.getElementById('sort-select').value;
+
+        let visibleProjects = projects.filter(p => {
+          if (p.visibility === 'public') return true;
+          return currentUser && canUserViewProject(p, currentUser);
+        });
+
+        if (cat !== 'all') {
+          visibleProjects = visibleProjects.filter(p => p.category === cat);
+        }
+
+        if (query) {
+          visibleProjects = visibleProjects.filter(p =>
+            p.title.toLowerCase().includes(query) ||
+            p.description.toLowerCase().includes(query) ||
+            p.author.toLowerCase().includes(query) ||
+            (p.tags || []).some(t => t.toLowerCase().includes(query))
+          );
+        }
+
+        if (sort === 'likes') {
+          visibleProjects.sort((a, b) => (b.likes?.length || 0) - (a.likes?.length || 0));
+        } else {
+          visibleProjects.sort((a, b) => b.createdAt - a.createdAt);
+        }
+
+        if (visibleProjects.length === 0) {
+          grid.innerHTML = '<div class="empty-state" style="grid-column: 1/-1;">Keine passenden Projekte gefunden. Passe deine Suche an oder erstelle ein neues Projekt!</div>';
+          return;
+        }
+
+        grid.innerHTML = visibleProjects.map(p => {
+          const isLiked = currentUser && (p.likes || []).includes(currentUser.id);
+          const srcdoc = buildSandboxSrcdoc(p.html, p.css, p.js);
+          const tagsHtml = (p.tags || []).map(t => '<span class="tag">#' + escapeHtml(t) + '</span>').join('');
+          return (
+            '<article class="project-card">' +
+              '<div class="card-preview" onclick="openProjectDetail(\'' + escapeHtml(p.id) + '\')">' +
+                (p.visibility !== 'public' ? getVisibilityBadge(p.visibility) : '') +
+                '<iframe sandbox="allow-scripts" loading="lazy" srcdoc="' + escapeHtml(srcdoc) + '" title="' + escapeHtml(p.title) + '"></iframe>' +
+                '<div class="card-preview-overlay">' +
+                  '<span class="play-badge">' +
+                    '<svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><polygon points="5 3 19 12 5 21 5 3"/></svg>' +
+                    'Live ausführen' +
+                  '</span>' +
+                '</div>' +
+              '</div>' +
+              '<div class="card-body">' +
+                '<div class="card-title-row">' +
+                  '<h2 class="card-title" onclick="openProjectDetail(\'' + escapeHtml(p.id) + '\')">' + escapeHtml(p.title) + '</h2>' +
+                '</div>' +
+                '<p class="card-desc">' + escapeHtml(p.description) + '</p>' +
+                '<div class="card-tags">' +
+                  '<span class="tag">' + escapeHtml(p.category) + '</span>' +
+                  tagsHtml +
+                '</div>' +
+              '</div>' +
+              '<div class="card-footer">' +
+                '<div class="author-info">' +
+                  '<span class="avatar" style="width:20px;height:20px;font-size:0.68rem;">' + escapeHtml(p.author[0].toUpperCase()) + '</span>' +
+                  '<span>' + escapeHtml(p.author) + '</span>' +
+                '</div>' +
+                '<button class="like-btn ' + (isLiked ? 'liked' : '') + '" onclick="toggleLike(\'' + escapeHtml(p.id) + '\', event)" title="Projekt liken">' +
+                  '<svg width="14" height="14" viewBox="0 0 24 24" fill="' + (isLiked ? 'currentColor' : 'none') + '" stroke="currentColor" stroke-width="2.2">' +
+                    '<path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"></path>' +
+                  '</svg>' +
+                  '<span>' + (p.likes || []).length + '</span>' +
+                '</button>' +
+              '</div>' +
+            '</article>'
+          );
+        }).join('');
+      }
+
+      function toggleLike(projectId, event) {
+        if (event) event.stopPropagation();
+        if (!currentUser) {
+          showToast('Melde dich an, um Projekte zu liken!', 'error');
+          openAuthModal();
+          return;
+        }
+        const project = projects.find(p => p.id === projectId);
+        if (!project || !canUserViewProject(project, currentUser)) return;
+
+        const likesMap = getLocalLikesMap();
+        const currentLikes = [...(project.likes || [])];
+        const idx = currentLikes.indexOf(currentUser.id);
+        if (idx === -1) {
+          currentLikes.push(currentUser.id);
+        } else {
+          currentLikes.splice(idx, 1);
+        }
+        likesMap[projectId] = currentLikes;
+        saveLocalLikesMap(likesMap);
+        rebuildProjectList();
+
+        if (document.getElementById('view-explore').classList.contains('active')) {
+          renderExplore();
+        }
+        if (document.getElementById('view-detail').classList.contains('active')) {
+          openProjectDetail(projectId);
+        }
+      }
+
+      function openProjectDetail(projectId) {
+        const project = projects.find(p => p.id === projectId);
+        const container = document.getElementById('detail-content');
+
+        document.querySelectorAll('.view').forEach(v => v.classList.remove('active'));
+        document.querySelectorAll('.nav-btn').forEach(b => b.classList.remove('active'));
+        document.getElementById('view-detail').classList.add('active');
+
+        if (!project) {
+          container.innerHTML = '<div class="access-denied-card"><h2>Projekt nicht gefunden</h2><p style="color:var(--text-secondary);margin:0.75rem 0 1.25rem;">Dieses Projekt existiert nicht mehr.</p><button class="btn btn-primary" onclick="navigateTo(\'explore\')">Zurück zur Übersicht</button></div>';
+          return;
+        }
+
+        if (!canUserViewProject(project, currentUser)) {
+          const reasonText = project.visibility === 'private'
+            ? 'Dieses Projekt ist vom Besitzer als Privat eingestuft und nur für den Ersteller sichtbar.'
+            : 'Dieses Projekt ist eingeschränkt und nur für freigegebene E-Mail-Adressen zugänglich.';
+
+          container.innerHTML =
+            '<div class="access-denied-card">' +
+              '<div class="access-icon">' +
+                '<svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><rect x="3" y="11" width="18" height="11" rx="2" ry="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>' +
+              '</div>' +
+              '<h2>Zugriff verweigert</h2>' +
+              '<p style="color: var(--text-secondary); margin: 0.75rem 0 1.25rem;">' + reasonText + '</p>' +
+              '<div style="display:flex; gap:0.65rem; justify-content:center; flex-wrap:wrap;">' +
+                (!currentUser ? '<button class="btn btn-primary" onclick="openAuthModal()">Anmelden</button>' : '') +
+                '<button class="btn" onclick="navigateTo(\'explore\')">Zurück zu Entdecken</button>' +
+              '</div>' +
+            '</div>';
+          return;
+        }
+
+        const isLiked = currentUser && (project.likes || []).includes(currentUser.id);
+        const isOwner = isProjectOwner(project, currentUser);
+        const srcdoc = buildSandboxSrcdoc(project.html, project.css, project.js);
+
+        container.innerHTML =
+          '<div class="detail-topbar">' +
+            '<div class="detail-meta">' +
+              '<div style="display:flex;align-items:center;gap:0.65rem;flex-wrap:wrap;">' +
+                '<button class="btn btn-sm" onclick="navigateTo(\'explore\')">← Zurück</button>' +
+                '<h1>' + escapeHtml(project.title) + '</h1>' +
+                getVisibilityBadge(project.visibility) +
+              '</div>' +
+              '<p style="color: var(--text-secondary); margin-top:0.35rem;">' + escapeHtml(project.description) + '</p>' +
+              '<div style="font-size:0.82rem;color:var(--text-muted);margin-top:0.25rem;">' +
+                'Erstellt von <strong style="color:var(--text-primary);">' + escapeHtml(project.author) + '</strong> · Kategorie: ' + escapeHtml(project.category) +
+              '</div>' +
+            '</div>' +
+            '<div style="display:flex;gap:0.6rem;align-items:center;flex-wrap:wrap;">' +
+              '<button class="like-btn ' + (isLiked ? 'liked' : '') + '" style="padding:0.5rem 0.95rem;font-size:0.9rem;" onclick="toggleLike(\'' + escapeHtml(project.id) + '\')">' +
+                '<svg width="16" height="16" viewBox="0 0 24 24" fill="' + (isLiked ? 'currentColor' : 'none') + '" stroke="currentColor" stroke-width="2.2">' +
+                  '<path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"></path>' +
+                '</svg>' +
+                '<span>' + (project.likes || []).length + ' Likes</span>' +
+              '</button>' +
+              (project.visibility === 'public' ? '<button class="btn btn-success" onclick="openShareModal(\'' + escapeHtml(project.id) + '\')">Teilen / Exportieren</button>' : '') +
+              (isOwner ? '<button class="btn btn-primary" onclick="openEditEditor(\'' + escapeHtml(project.id) + '\')">Projekt bearbeiten</button>' : '') +
+            '</div>' +
+          '</div>' +
+          '<div class="sandbox-container">' +
+            '<div class="sandbox-toolbar">' +
+              '<div class="window-dots">' +
+                '<span class="dot dot-r"></span>' +
+                '<span class="dot dot-y"></span>' +
+                '<span class="dot dot-g"></span>' +
+                '<span style="margin-left:0.5rem;font-size:0.84rem;color:var(--text-secondary);">Live-Ausführung</span>' +
+              '</div>' +
+              '<div style="display:flex;align-items:center;gap:0.6rem;">' +
+                '<span class="sandbox-badge">Isolierte Sandbox aktiv</span>' +
+                '<button class="btn btn-sm" onclick="reloadDetailSandbox(\'' + escapeHtml(project.id) + '\')">Neu starten</button>' +
+              '</div>' +
+            '</div>' +
+            '<div class="sandbox-frame-wrap">' +
+              '<iframe id="detail-sandbox-frame" sandbox="allow-scripts" srcdoc="' + escapeHtml(srcdoc) + '" title="Live Sandbox"></iframe>' +
+            '</div>' +
+          '</div>' +
+          '<div class="code-inspector">' +
+            '<div class="code-tabs">' +
+              '<button class="code-tab active" onclick="switchInspectorTab(this, \'html\', \'' + escapeHtml(project.id) + '\')">index.html</button>' +
+              '<button class="code-tab" onclick="switchInspectorTab(this, \'css\', \'' + escapeHtml(project.id) + '\')">style.css</button>' +
+              '<button class="code-tab" onclick="switchInspectorTab(this, \'js\', \'' + escapeHtml(project.id) + '\')">script.js</button>' +
+            '</div>' +
+            '<div class="code-readonly" id="inspector-code-box">' + escapeHtml(project.html || '<!-- Kein HTML-Code -->') + '</div>' +
+          '</div>';
+      }
+
+      function reloadDetailSandbox(projectId) {
+        const p = projects.find(x => x.id === projectId);
+        const frame = document.getElementById('detail-sandbox-frame');
+        if (p && frame) {
+          frame.srcdoc = buildSandboxSrcdoc(p.html, p.css, p.js);
+          showToast('Sandbox neu gestartet.');
+        }
+      }
+
+      function switchInspectorTab(btn, lang, projectId) {
+        const p = projects.find(x => x.id === projectId);
+        if (!p) return;
+        btn.parentElement.querySelectorAll('.code-tab').forEach(t => t.classList.remove('active'));
+        btn.classList.add('active');
+        const box = document.getElementById('inspector-code-box');
+        box.textContent = p[lang] || '// Kein ' + lang.toUpperCase() + '-Code vorhanden';
+      }
+
+      function parseUploadedHtmlFile(rawHtml, fileName) {
+        try {
+          const parser = new DOMParser();
+          const doc = parser.parseFromString(rawHtml, 'text/html');
+
+          const parsedTitle = doc.querySelector('title')?.textContent?.trim();
+          const titleInput = document.getElementById('proj-title');
+          if (titleInput && !titleInput.value.trim()) {
+            titleInput.value = parsedTitle || fileName.replace(/\.(html?|txt)$/i, '');
+          }
+
+          const styleTags = Array.from(doc.querySelectorAll('style'));
+          const extractedCss = styleTags.map(s => s.textContent.trim()).filter(Boolean).join('\n\n');
+
+          const inlineScripts = Array.from(doc.querySelectorAll('script:not([src])'));
+          const extractedJs = inlineScripts.map(s => s.textContent.trim()).filter(Boolean).join('\n\n');
+
+          const hasExternalDeps = doc.querySelector('script[src], link[rel="stylesheet"]');
+          if (hasExternalDeps) {
+            editorBuffer.html = rawHtml;
+            if (!editorBuffer.css) editorBuffer.css = '';
+            if (!editorBuffer.js) editorBuffer.js = '';
+          } else {
+            styleTags.forEach(s => s.remove());
+            inlineScripts.forEach(s => s.remove());
+            editorBuffer.html = doc.body ? doc.body.innerHTML.trim() : rawHtml;
+            if (extractedCss) editorBuffer.css = extractedCss;
+            if (extractedJs) editorBuffer.js = extractedJs;
+          }
+        } catch (e) {
+          editorBuffer.html = rawHtml;
+        }
+      }
+
+      function processUploadedFiles(fileList) {
+        const files = Array.from(fileList || []);
+        if (!files.length) {
+          showToast('Keine Datei ausgewählt.', 'error');
+          return;
+        }
+
+        const statusArea = document.getElementById('uploaded-files-status');
+        statusArea.innerHTML = '';
+
+        files.forEach(file => {
+          const reader = new FileReader();
+
+          reader.onerror = () => {
+            showToast('Fehler beim Lesen der Datei "' + file.name + '".', 'error');
+          };
+
+          reader.onload = (e) => {
+            const text = String(e.target.result || '');
+            const name = file.name.toLowerCase();
+
+            if (name.endsWith('.css')) {
+              editorBuffer.css = text;
+              switchEditorTab('css');
+            } else if (name.endsWith('.js')) {
+              editorBuffer.js = text;
+              switchEditorTab('js');
+            } else {
+              parseUploadedHtmlFile(text, file.name);
+              switchEditorTab('html');
+            }
+
+            const chip = document.createElement('span');
+            chip.className = 'file-chip';
+            chip.textContent = '✓ ' + file.name + ' (' + Math.max(1, Math.round(file.size / 1024)) + ' KB)';
+            statusArea.appendChild(chip);
+
+            updateEditorPreview();
+            showToast('Datei "' + file.name + '" erfolgreich geladen!', 'success');
+          };
+
+          reader.readAsText(file, 'UTF-8');
+        });
+      }
+
+      function handleFileUpload(event) {
+        processUploadedFiles(event.target.files);
+        event.target.value = '';
+      }
+
+      const dropzoneEl = document.getElementById('file-dropzone');
+      if (dropzoneEl) {
+        ['dragenter', 'dragover'].forEach(evtName => {
+          dropzoneEl.addEventListener(evtName, (e) => {
+            e.preventDefault();
+            e.stopPropagation();
+            dropzoneEl.classList.add('dragover');
+          });
+        });
+        ['dragleave', 'drop'].forEach(evtName => {
+          dropzoneEl.addEventListener(evtName, (e) => {
+            e.preventDefault();
+            e.stopPropagation();
+            dropzoneEl.classList.remove('dragover');
+          });
+        });
+        dropzoneEl.addEventListener('drop', (e) => {
+          if (e.dataTransfer && e.dataTransfer.files) {
+            processUploadedFiles(e.dataTransfer.files);
+          }
+        });
+      }
+
+      function openCreateEditor() {
+        editingProjectId = null;
+        document.getElementById('editor-heading').textContent = 'Neues Projekt erstellen';
+        document.getElementById('proj-title').value = '';
+        document.getElementById('proj-desc').value = '';
+        document.getElementById('proj-category').value = 'Website';
+        document.getElementById('proj-visibility').value = 'public';
+        document.getElementById('proj-tags').value = 'html, css, js';
+        document.getElementById('proj-allowed').value = '';
+        document.getElementById('uploaded-files-status').innerHTML = '';
+        toggleRestrictedField();
+
+        editorBuffer = {
+          html: '<div class="hero">\n  <h1>Hallo CodeHub!</h1>\n  <p>Bearbeite diesen Code oder lade eigene Dateien hoch.</p>\n  <button id="btn">Klick mich</button>\n</div>',
+          css: 'body {\n  margin: 0;\n  height: 100vh;\n  display: flex;\n  align-items: center;\n  justify-content: center;\n  background: #0f172a;\n  color: #f8fafc;\n  font-family: sans-serif;\n  text-align: center;\n}\nbutton {\n  background: #3b82f6;\n  color: white;\n  border: none;\n  padding: 10px 18px;\n  border-radius: 8px;\n  cursor: pointer;\n  font-weight: bold;\n}',
+          js: 'let count = 0;\ndocument.getElementById(\'btn\').addEventListener(\'click\', () => {\n  count++;\n  document.getElementById(\'btn\').textContent = \'Geklickt: \' + count + \'x\';\n});'
+        };
+
+        hideModerationBanner();
+        switchEditorTab('html');
+        updateEditorPreview();
+        navigateTo('editor');
+      }
+
+      function openEditEditor(projectId) {
+        const p = projects.find(x => x.id === projectId);
+        if (!p || !isProjectOwner(p, currentUser)) return;
+
+        editingProjectId = p.id;
+        document.getElementById('editor-heading').textContent = 'Projekt bearbeiten: ' + p.title;
+        document.getElementById('proj-title').value = p.title;
+        document.getElementById('proj-desc').value = p.description;
+        document.getElementById('proj-category').value = p.category;
+        document.getElementById('proj-visibility').value = p.visibility;
+        document.getElementById('proj-tags').value = (p.tags || []).join(', ');
+        document.getElementById('proj-allowed').value = (p.allowedUsers || []).join(', ');
+        document.getElementById('uploaded-files-status').innerHTML = '';
+        toggleRestrictedField();
+
+        editorBuffer = {
+          html: p.html || '',
+          css: p.css || '',
+          js: p.js || ''
+        };
+
+        hideModerationBanner();
+        switchEditorTab('html');
+        updateEditorPreview();
+        navigateTo('editor');
+      }
+
+      function toggleRestrictedField() {
+        const vis = document.getElementById('proj-visibility').value;
+        document.getElementById('restricted-users-group').style.display = vis === 'restricted' ? 'flex' : 'none';
+      }
+
+      function switchEditorTab(lang) {
+        activeEditorLang = lang;
+        document.querySelectorAll('#view-editor .code-tab').forEach(t => {
+          t.classList.toggle('active', t.dataset.lang === lang);
+        });
+        document.getElementById('code-editor-area').value = editorBuffer[lang];
+      }
+
+      function syncEditorBuffer() {
+        editorBuffer[activeEditorLang] = document.getElementById('code-editor-area').value;
+      }
+
+      function updateEditorPreview() {
+        syncEditorBuffer();
+        const frame = document.getElementById('editor-preview-frame');
+        frame.srcdoc = buildSandboxSrcdoc(editorBuffer.html, editorBuffer.css, editorBuffer.js);
+      }
+
+      function showModerationBanner(message, isError) {
+        const el = document.getElementById('moderation-alert');
+        el.className = 'moderation-banner ' + (isError ? 'error' : 'success');
+        el.innerHTML = '<strong>' + (isError ? 'Abgelehnt:' : 'Geprüft:') + '</strong> <span>' + escapeHtml(message) + '</span>';
+      }
+
+      function hideModerationBanner() {
+        const el = document.getElementById('moderation-alert');
+        el.className = 'moderation-banner';
+        el.innerHTML = '';
+      }
+
+      async function publishProject() {
+        if (!currentUser || !window.sb) {
+          openAuthModal();
+          return;
+        }
+        syncEditorBuffer();
+
+        const title = document.getElementById('proj-title').value.trim();
+        const desc = document.getElementById('proj-desc').value.trim();
+        const category = document.getElementById('proj-category').value;
+        const visibility = document.getElementById('proj-visibility').value;
+        const tags = document.getElementById('proj-tags').value
+          .split(',')
+          .map(t => t.trim().replace(/^#/, ''))
+          .filter(Boolean);
+        const allowedUsers = document.getElementById('proj-allowed').value
+          .split(',')
+          .map(u => u.trim())
+          .filter(Boolean);
+
+        if (!title || !desc) {
+          showModerationBanner('Bitte gib einen Projekttitel und eine Kurzbeschreibung an.', true);
+          return;
+        }
 
         const check = runAutomaticContentModeration(
-          data.title || 'Importiertes Projekt',
-          data.description || '',
-          data.html || '',
-          data.css || '',
-          data.js || ''
+          title,
+          desc,
+          editorBuffer.html,
+          editorBuffer.css,
+          editorBuffer.js
         );
 
         if (!check.approved) {
-          showToast(check.reason, 'error');
+          showModerationBanner(check.reason, true);
+          showToast('Veröffentlichung durch Inhaltsprüfung abgelehnt.', 'error');
           return;
         }
 
-        const imported = {
-          id: 'proj-' + Date.now(),
-          title: data.title || 'Geteiltes Projekt',
-          description: data.description || 'Über CodeHub-Share-Code importiertes Projekt.',
-          category: data.category || 'Website',
-          tags: Array.isArray(data.tags) ? data.tags : ['import'],
-          author: data.author || 'community_dev',
-          visibility: 'public',
-          allowedUsers: [],
-          likes: [],
-          createdAt: Date.now(),
-          html: data.html || '',
-          css: data.css || '',
-          js: data.js || ''
+        const record = {
+          title: title,
+          description: desc,
+          category: category,
+          tags: tags,
+          html: editorBuffer.html,
+          css: editorBuffer.css,
+          js: editorBuffer.js,
+          visibility: visibility,
+          allowed_users: allowedUsers
         };
 
-        projects.unshift(imported);
-        saveProjects();
-        closeImportModal();
-        showToast(`Projekt "${imported.title}" erfolgreich importiert!`, 'success');
-        openProjectDetail(imported.id);
-      } catch (err) {
-        showToast('Der Share-Code konnte nicht dekodiert werden.', 'error');
+        if (editingProjectId) {
+          const { error } = await window.sb
+            .from('projects')
+            .update(record)
+            .eq('id', editingProjectId);
+
+          if (error) {
+            showModerationBanner('Supabase-Fehler beim Aktualisieren: ' + error.message, true);
+            return;
+          }
+          await fetchProjectsFromCloud(false);
+          showToast('Projekt in Supabase aktualisiert!', 'success');
+          openProjectDetail(editingProjectId);
+          return;
+        }
+
+        const newId = 'proj-' + Date.now();
+        const { error } = await window.sb.from('projects').insert({
+          id: newId,
+          owner_id: currentUser.id,
+          author: currentUser.username,
+          title: record.title,
+          description: record.description,
+          category: record.category,
+          tags: record.tags,
+          html: record.html,
+          css: record.css,
+          js: record.js,
+          visibility: record.visibility,
+          allowed_users: record.allowed_users
+        });
+
+        if (error) {
+          showModerationBanner('Supabase-Fehler beim Veröffentlichen: ' + error.message, true);
+          showToast('Speichern fehlgeschlagen: ' + error.message, 'error');
+          return;
+        }
+
+        await fetchProjectsFromCloud(false);
+        showToast(
+          visibility === 'public'
+            ? 'Veröffentlicht! Jetzt sehen es alle Besucher auf jedem Gerät.'
+            : 'Projekt sicher in Supabase gespeichert.',
+          'success'
+        );
+        openProjectDetail(newId);
       }
-    }
 
-    // ==========================================
-    // 10. PERSONAL LIBRARY MANAGEMENT
-    // ==========================================
-    function renderLibrary() {
-      const container = document.getElementById('library-container');
-      if (!currentUser) {
-        container.innerHTML = `<div class="empty-state">Bitte melde dich an, um deine Projekte zu verwalten.</div>`;
-        return;
+      function openShareModal(projectId) {
+        const p = projects.find(x => x.id === projectId);
+        if (!p) return;
+
+        const payload = {
+          title: p.title,
+          description: p.description,
+          category: p.category,
+          tags: p.tags,
+          author: p.author,
+          html: p.html,
+          css: p.css,
+          js: p.js
+        };
+
+        const encoded = 'CODEHUB_V1:' + btoa(unescape(encodeURIComponent(JSON.stringify(payload))));
+        document.getElementById('share-code-output').textContent = encoded;
+
+        const dlBtn = document.getElementById('download-html-btn');
+        dlBtn.onclick = () => {
+          const fullHtml = buildSandboxSrcdoc(p.html, p.css, p.js);
+          const blob = new Blob([fullHtml], { type: 'text/html;charset=utf-8' });
+          const url = URL.createObjectURL(blob);
+          const a = document.createElement('a');
+          a.href = url;
+          a.download = (p.title.toLowerCase().replace(/[^a-z0-9]+/g, '-') || 'codehub-projekt') + '.html';
+          a.click();
+          URL.revokeObjectURL(url);
+        };
+
+        document.getElementById('share-modal').classList.add('open');
       }
 
-      const myProjects = projects.filter(
-        p => p.author.toLowerCase() === currentUser.username.toLowerCase()
-      );
-
-      if (myProjects.length === 0) {
-        container.innerHTML = `
-          <div class="empty-state">
-            <p style="margin-bottom:1rem;">Du hast noch keine eigenen Projekte erstellt.</p>
-            <button class="btn btn-primary" onclick="openCreateEditor()">Erstes Projekt erstellen</button>
-          </div>
-        `;
-        return;
+      function closeShareModal() {
+        document.getElementById('share-modal').classList.remove('open');
       }
 
-      container.innerHTML = myProjects.map(p => `
-        <div class="library-item">
-          <div class="library-item-info">
-            <div style="display:flex;align-items:center;gap:0.6rem;flex-wrap:wrap;">
-              <strong style="font-size:1.05rem;cursor:pointer;" onclick="openProjectDetail('${p.id}')">${escapeHtml(p.title)}</strong>
-              <span class="tag">${escapeHtml(p.category)}</span>
-              <span style="font-size:0.8rem;color:var(--text-secondary);">♥ ${(p.likes || []).length} Likes</span>
-            </div>
-            <span style="font-size:0.84rem;color:var(--text-secondary);">${escapeHtml(p.description)}</span>
-          </div>
-
-          <div class="library-item-actions">
-            <select style="width:auto;padding:0.38rem 0.65rem;font-size:0.82rem;" onchange="changeProjectVisibility('${p.id}', this.value)" title="Sichtbarkeit ändern">
-              <option value="public" ${p.visibility === 'public' ? 'selected' : ''}>Öffentlich</option>
-              <option value="restricted" ${p.visibility === 'restricted' ? 'selected' : ''}>Eingeschränkt</option>
-              <option value="private" ${p.visibility === 'private' ? 'selected' : ''}>Privat</option>
-            </select>
-            <button class="btn btn-sm" onclick="openProjectDetail('${p.id}')">Öffnen</button>
-            <button class="btn btn-sm" onclick="openEditEditor('${p.id}')">Bearbeiten</button>
-            <button class="btn btn-danger btn-sm" onclick="deleteProject('${p.id}')">Löschen</button>
-          </div>
-        </div>
-      `).join('');
-    }
-
-    function changeProjectVisibility(projectId, newVis) {
-      const p = projects.find(x => x.id === projectId);
-      if (!p || !currentUser || p.author.toLowerCase() !== currentUser.username.toLowerCase()) return;
-      p.visibility = newVis;
-      if (newVis === 'restricted' && (!p.allowedUsers || p.allowedUsers.length === 0)) {
-        openEditEditor(projectId);
-        showToast('Bitte gib an, welche Nutzer Zugriff erhalten sollen.');
-        return;
+      function copyShareCode() {
+        const text = document.getElementById('share-code-output').textContent;
+        const temp = document.createElement('textarea');
+        temp.value = text;
+        document.body.appendChild(temp);
+        temp.select();
+        document.execCommand('copy');
+        document.body.removeChild(temp);
+        showToast('Share-Code in die Zwischenablage kopiert!', 'success');
       }
-      saveProjects();
-      showToast(`Sichtbarkeit auf "${newVis === 'public' ? 'Öffentlich' : newVis === 'restricted' ? 'Eingeschränkt' : 'Privat'}" geändert.`, 'success');
-    }
 
-    function deleteProject(projectId) {
-      const idx = projects.findIndex(p => p.id === projectId);
-      if (idx === -1) return;
-      projects.splice(idx, 1);
-      saveProjects();
-      renderLibrary();
-      showToast('Projekt wurde gelöscht.');
-    }
+      function openImportModal() {
+        document.getElementById('import-code-input').value = '';
+        document.getElementById('import-modal').classList.add('open');
+      }
 
-    // ==========================================
-    // 11. INITIALIZATION
-    // ==========================================
-    renderAuthArea();
-    renderExplore();
-  </script>
-</body>
+      function closeImportModal() {
+        document.getElementById('import-modal').classList.remove('open');
+      }
+
+      async function importSharedProject() {
+        if (!currentUser || !window.sb) {
+          closeImportModal();
+          showToast('Bitte melde dich an, um ein Projekt in Supabase zu importieren.', 'error');
+          openAuthModal();
+          return;
+        }
+        const raw = document.getElementById('import-code-input').value.trim();
+        if (!raw.startsWith('CODEHUB_V1:')) {
+          showToast('Ungültiger CodeHub-Share-Code.', 'error');
+          return;
+        }
+
+        try {
+          const jsonStr = decodeURIComponent(escape(atob(raw.replace('CODEHUB_V1:', ''))));
+          const data = JSON.parse(jsonStr);
+
+          const check = runAutomaticContentModeration(
+            data.title || 'Importiertes Projekt',
+            data.description || '',
+            data.html || '',
+            data.css || '',
+            data.js || ''
+          );
+
+          if (!check.approved) {
+            showToast(check.reason, 'error');
+            return;
+          }
+
+          const newId = 'proj-' + Date.now();
+          const { error } = await window.sb.from('projects').insert({
+            id: newId,
+            owner_id: currentUser.id,
+            author: data.author || currentUser.username,
+            title: data.title || 'Geteiltes Projekt',
+            description: data.description || 'Über CodeHub-Share-Code importiertes Projekt.',
+            category: data.category || 'Website',
+            tags: Array.isArray(data.tags) ? data.tags : ['import'],
+            visibility: 'public',
+            allowed_users: [],
+            html: data.html || '',
+            css: data.css || '',
+            js: data.js || ''
+          });
+
+          if (error) {
+            showToast('Import-Fehler: ' + error.message, 'error');
+            return;
+          }
+
+          closeImportModal();
+          await fetchProjectsFromCloud(false);
+          showToast('Projekt "' + (data.title || 'Geteiltes Projekt') + '" in Supabase importiert!', 'success');
+          openProjectDetail(newId);
+        } catch (err) {
+          showToast('Der Share-Code konnte nicht dekodiert werden.', 'error');
+        }
+      }
+
+      function renderLibrary() {
+        const container = document.getElementById('library-container');
+        if (!currentUser) {
+          container.innerHTML = '<div class="empty-state">Bitte melde dich an, um deine Projekte zu verwalten.</div>';
+          return;
+        }
+
+        const myProjects = projects.filter(p => isProjectOwner(p, currentUser));
+
+        if (myProjects.length === 0) {
+          container.innerHTML =
+            '<div class="empty-state">' +
+              '<p style="margin-bottom:1rem;">Du hast noch keine eigenen Projekte in Supabase veröffentlicht.</p>' +
+              '<button class="btn btn-primary" onclick="openCreateEditor()">Erstes Projekt erstellen</button>' +
+            '</div>';
+          return;
+        }
+
+        container.innerHTML = myProjects.map(p =>
+          '<div class="library-item">' +
+            '<div class="library-item-info">' +
+              '<div style="display:flex;align-items:center;gap:0.6rem;flex-wrap:wrap;">' +
+                '<strong style="font-size:1.05rem;cursor:pointer;" onclick="openProjectDetail(\'' + escapeHtml(p.id) + '\')">' + escapeHtml(p.title) + '</strong>' +
+                '<span class="tag">' + escapeHtml(p.category) + '</span>' +
+                '<span style="font-size:0.8rem;color:var(--text-secondary);">♥ ' + (p.likes || []).length + ' Likes</span>' +
+              '</div>' +
+              '<span style="font-size:0.84rem;color:var(--text-secondary);">' + escapeHtml(p.description) + '</span>' +
+            '</div>' +
+            '<div class="library-item-actions">' +
+              '<select style="width:auto;padding:0.38rem 0.65rem;font-size:0.82rem;" onchange="changeProjectVisibility(\'' + escapeHtml(p.id) + '\', this.value)" title="Sichtbarkeit ändern">' +
+                '<option value="public" ' + (p.visibility === 'public' ? 'selected' : '') + '>Öffentlich</option>' +
+                '<option value="restricted" ' + (p.visibility === 'restricted' ? 'selected' : '') + '>Eingeschränkt</option>' +
+                '<option value="private" ' + (p.visibility === 'private' ? 'selected' : '') + '>Privat</option>' +
+              '</select>' +
+              '<button class="btn btn-sm" onclick="openProjectDetail(\'' + escapeHtml(p.id) + '\')">Öffnen</button>' +
+              '<button class="btn btn-sm" onclick="openEditEditor(\'' + escapeHtml(p.id) + '\')">Bearbeiten</button>' +
+              '<button class="btn btn-danger btn-sm" onclick="deleteProject(\'' + escapeHtml(p.id) + '\')">Löschen</button>' +
+            '</div>' +
+          '</div>'
+        ).join('');
+      }
+
+      async function changeProjectVisibility(projectId, newVis) {
+        const p = projects.find(x => x.id === projectId);
+        if (!p || !isProjectOwner(p, currentUser) || !window.sb) return;
+        if (newVis === 'restricted' && (!p.allowedUsers || p.allowedUsers.length === 0)) {
+          openEditEditor(projectId);
+          showToast('Bitte trage ein, welche E-Mail-Adressen Zugriff erhalten sollen.');
+          return;
+        }
+        const { error } = await window.sb
+          .from('projects')
+          .update({ visibility: newVis })
+          .eq('id', projectId);
+
+        if (error) {
+          showToast('Fehler beim Ändern: ' + error.message, 'error');
+          return;
+        }
+        await fetchProjectsFromCloud(false);
+        showToast('Sichtbarkeit geändert.', 'success');
+      }
+
+      async function deleteProject(projectId) {
+        if (!window.sb) return;
+        const { error } = await window.sb
+          .from('projects')
+          .delete()
+          .eq('id', projectId);
+
+        if (error) {
+          showToast('Löschen fehlgeschlagen: ' + error.message, 'error');
+          return;
+        }
+        await fetchProjectsFromCloud(false);
+        showToast('Projekt wurde aus Supabase gelöscht.');
+      }
+
+      renderAuthArea();
+      renderExplore();
+      if (window.sb) {
+        window.initSupabaseSync();
+      }
+    </script>
+  </body>
 </html>
